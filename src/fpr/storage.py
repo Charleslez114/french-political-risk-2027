@@ -51,6 +51,14 @@ def upsert_csv(
     return path
 
 
+def replace_csv(df: pd.DataFrame, name: str, sort_by: Sequence[str], base: Path = DATA_RAW) -> Path:
+    """Overwrite ``<base>/<name>.csv`` (for sources re-downloaded in full)."""
+    path = raw_path(name, base)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _as_text(df).sort_values(list(sort_by)).to_csv(path, index=False)
+    return path
+
+
 def load(name: str, base: Path = DATA_RAW, parse_dates: Sequence[str] = ("date",)) -> pd.DataFrame:
     df = pd.read_csv(raw_path(name, base))
     for col in parse_dates:

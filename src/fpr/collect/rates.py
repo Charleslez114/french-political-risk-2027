@@ -26,7 +26,11 @@ from fpr.http import get, make_session
 # --------------------------------------------------------------------- parsers
 def parse_bundesbank_csv(text: str, series: str = "bund_10y") -> pd.DataFrame:
     """Parse a Bundesbank SDMX-CSV response. Missing days are coded '.'."""
-    df = pd.read_csv(io.StringIO(text.lstrip("﻿")), dtype=str)
+    text = text.lstrip("﻿").removeprefix("ï»¿")  # BOM, decoded or not
+    df = pd.read_csv(io.StringIO(text), dtype=str, sep=None, engine="python")
+    df.columns = [c.strip() for c in df.columns]
+    if "TIME_PERIOD" not in df.columns or "OBS_VALUE" not in df.columns:
+        raise ValueError(f"Unexpected Bundesbank answer: {text[:300]!r}")
     out = pd.DataFrame(
         {
             "date": pd.to_datetime(df["TIME_PERIOD"]),
@@ -79,12 +83,29 @@ def parse_ecb_csv(text: str) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------- fetchers
+def _bundesbank_csv(session: requests.Session, url: str, start: str) -> str:
+    """SDMX-CSV text from the Bundesbank API, decoded as UTF-8 with BOM."""
+    resp = get(
+        session, url,
+        params={"format": "sdmx_csv", "startPeriod": start},
+        headers={"Accept": "application/vnd.sdmx.data+csv, text/csv"},
+    )
+    return resp.content.decode("utf-8-sig", errors="replace")
+
+
 def fetch_bund_10y(start: str = config.DEFAULT_START, session: requests.Session | None = None) -> pd.DataFrame:
     session = session or make_session()
     flow, key = config.BUND_10Y_SERIES
     url = config.BUNDESBANK_DATA_URL.format(flow=flow, key=key)
-    resp = get(session, url, params={"format": "sdmx_csv", "startPeriod": start})
-    return parse_bundesbank_csv(resp.text)
+    return parse_bundesbank_csv(_bundesbank_csv(session, url, start))
+
+
+def fetch_eurchf(start: str = config.DEFAULT_START, session: requests.Session | None = None) -> pd.DataFrame:
+    """EUR/CHF ECB reference rate: a falling rate signals flight to safety."""
+    session = session or make_session()
+    flow, key = config.EURCHF_SERIES
+    url = config.BUNDESBANK_DATA_URL.format(flow=flow, key=key)
+    return parse_bundesbank_csv(_bundesbank_csv(session, url, start), series="eurchf")
 
 
 def fetch_oat_10y_dbnomics(session: requests.Session | None = None) -> pd.DataFrame:

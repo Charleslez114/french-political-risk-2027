@@ -84,3 +84,26 @@ def test_bloc_shares(parsed):
     blocs = polls.bloc_shares(df)
     assert (blocs["anti_system"] == blocs["far_right"] + blocs["radical_left"]).all()
     assert blocs["anti_system"].between(30, 80).all()
+
+
+@pytest.mark.parametrize(
+    "label, expected",
+    [("Bayrou MoDem", "François Bayrou"), ("Lassalle Résistons!", "Jean Lassalle"),
+     ("Cheminade S&P", "Jacques Cheminade"), ("NKM", "Nathalie Kosciusko-Morizet"),
+     ("Dupont- Aignan", "Nicolas Dupont-Aignan")],
+)
+def test_normalize_2017_style_labels(label, expected):
+    assert polls.normalize_candidate(label) == expected
+
+
+def test_scenarios_are_unique_across_tables():
+    table = (
+        '<table class="wikitable"><tr><th>Polling firm</th><th>Fieldwork date</th>'
+        '<th>Sample size</th><th>{a}</th><th>{b}</th></tr>'
+        '<tr><td>Ifop</td><td>14–17 Jun 2016</td><td>1858</td><td>60%</td><td>40%</td></tr></table>'
+    )
+    html = "<h2>First round</h2>" + table.format(a="Juppé", b="Marine Le Pen") \
+        + table.format(a="Sarkozy", b="Marine Le Pen")
+    df, _ = polls.parse_poll_page(html)
+    assert sorted(df["scenario"].unique()) == [1, 2]
+    assert df.groupby("scenario")["share"].sum().tolist() == [100.0, 100.0]

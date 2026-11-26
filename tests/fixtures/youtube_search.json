@@ -1,0 +1,1 @@
+{"kind": "youtube#searchListResponse", "pageInfo": {"totalResults": 3, "resultsPerPage": 50}, "items": [{"kind": "youtube#searchResult", "id": {"kind": "youtube#video", "videoId": "vid1"}}, {"kind": "youtube#searchResult", "id": {"kind": "youtube#video", "videoId": "vid2"}}, {"kind": "youtube#searchResult", "id": {"kind": "youtube#video", "videoId": "vid3"}}]}

@@ -18,38 +18,71 @@ import traceback
 import pandas as pd
 
 from fpr import config
-from fpr.collect import equities, pageviews, polls, polymarket, rates, trends
+from fpr.collect import equities, manifold, news, pageviews, polls, polymarket, rates, trends, youtube
 from fpr.http import make_session
-from fpr.storage import upsert_csv
+from fpr.storage import replace_csv, upsert_csv
 
 
 def collect_rates(start: str, session) -> None:
-    bund = rates.fetch_bund_10y(start, session)
-    oat = rates.fetch_oat_10y(start, session)
-    yields = pd.concat([oat, bund], ignore_index=True)
-    upsert_csv(yields, "yields_daily", keys=["date", "series"])
-    upsert_csv(rates.build_spread(yields), "spread_oat_bund", keys=["date"])
-    try:
-        monthly = rates.fetch_ecb_long_term(start=start[:7], session=session)
-        upsert_csv(monthly, "yields_monthly_ecb", keys=["date", "series"])
-    except Exception as exc:  # monthly control series is optional
-        print(f"[rates] ECB monthly yields skipped: {exc}")
+    """Each series is collected independently; the source fails if any did."""
+    errors = []
+    parts = []
+    for label, fetch in (("bund", rates.fetch_bund_10y), ("oat", rates.fetch_oat_10y)):
+        try:
+            parts.append(fetch(start, session))
+        except Exception as exc:
+            errors.append(f"{label}: {exc}")
+    if parts:
+        yields = pd.concat(parts, ignore_index=True)
+        upsert_csv(yields, "yields_daily", keys=["date", "series"])
+        if len(parts) == 2:
+            upsert_csv(rates.build_spread(yields), "spread_oat_bund", keys=["date"])
+    for name, fetch, keys in (
+        ("fx_eurchf", lambda: rates.fetch_eurchf(start, session), ["date", "series"]),
+        ("yields_monthly_ecb", lambda: rates.fetch_ecb_long_term(start=start[:7], session=session), ["date", "series"]),
+    ):
+        try:
+            upsert_csv(fetch(), name, keys=keys)
+        except Exception as exc:
+            errors.append(f"{name}: {exc}")
+    if errors:
+        raise RuntimeError("; ".join(errors))
 
 
 def collect_polls(start: str, session) -> None:
-    keys = ["election", "round", "matchup", "firm", "fieldwork_start", "fieldwork_end", "scenario", "candidate"]
+    """Poll pages are re-downloaded in full, so the files are replaced
+    (corrections made on Wikipedia propagate)."""
+    all_polls, all_events = [], []
     for year in config.POLL_PAGES:
         p, e = polls.fetch_polls(year, session)
         if p.empty:
-            print(f"[polls] no poll parsed for {year}: the page layout may differ")
-            continue
+            raise RuntimeError(f"no poll parsed for {year}: the page layout may have changed")
         print(f"[polls] {year}: {len(p)} rows, {len(e)} campaign events")
-        upsert_csv(p, "polls", keys=keys)
-        upsert_csv(e, "campaign_events", keys=["election", "date", "event"])
+        all_polls.append(p)
+        all_events.append(e)
+    replace_csv(pd.concat(all_polls), "polls", sort_by=["election", "fieldwork_end", "firm", "round", "scenario", "candidate"])
+    replace_csv(pd.concat(all_events), "campaign_events", sort_by=["election", "date"])
 
 
 def collect_pageviews(start: str, session) -> None:
-    upsert_csv(pageviews.fetch_all(start, session), "wikipedia_pageviews", keys=["date", "candidate"])
+    upsert_csv(pageviews.fetch_all(start, session=session), "wikipedia_pageviews", keys=["date", "project", "candidate"])
+
+
+def collect_wiki_edits(start: str, session) -> None:
+    upsert_csv(pageviews.fetch_all_edits(start, session), "wikipedia_edits", keys=["date", "candidate"])
+
+
+def collect_news(start: str, session) -> None:
+    upsert_csv(news.fetch_all(session=session), "news_gdelt", keys=["date", "candidate"])
+
+
+def collect_youtube(start: str, session) -> None:
+    upsert_csv(youtube.fetch_all_coverage(session=session), "youtube_coverage", keys=["date", "candidate"])
+    upsert_csv(youtube.fetch_channels(session=session), "youtube_channels", keys=["date", "channel_id"])
+
+
+def collect_manifold(start: str, session) -> None:
+    upsert_csv(manifold.fetch_all(session), "manifold", keys=["date", "market"])
 
 
 def collect_polymarket(start: str, session) -> None:
@@ -68,7 +101,11 @@ SOURCES = {
     "rates": collect_rates,
     "polls": collect_polls,
     "pageviews": collect_pageviews,
+    "wiki_edits": collect_wiki_edits,
+    "news": collect_news,
+    "youtube": collect_youtube,
     "polymarket": collect_polymarket,
+    "manifold": collect_manifold,
     "trends": collect_trends,
     "equities": collect_equities,
 }

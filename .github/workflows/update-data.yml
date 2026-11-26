@@ -2,7 +2,7 @@ name: update-data
 
 on:
   schedule:
-    - cron: "17 19 * * 1-5"   # weekdays 19:17 UTC, after European market close
+    - cron: "17 19 * * *"   # every day 19:17 UTC (markets: weekdays only; attention data: every day)
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,7 @@ jobs:
       - name: Collect data
         env:
           WEBSTAT_API_KEY: ${{ secrets.WEBSTAT_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         # A failing source (e.g. Google Trends rate limit) must not block the others.
         run: python scripts/collect.py || echo "Some sources failed, see log"
       - name: Commit data

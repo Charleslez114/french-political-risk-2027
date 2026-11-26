@@ -22,7 +22,8 @@ def fetch_prices(
         raise RuntimeError("Install the optional dependency: pip install '.[markets]'") from exc
 
     tickers = tickers or config.EQUITY_TICKERS
-    raw = yf.download(list(tickers), start=start, auto_adjust=True, progress=False)
+    # threads=False avoids "database is locked" errors in yfinance's cache
+    raw = yf.download(list(tickers), start=start, auto_adjust=True, progress=False, threads=False)
     close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
     out = close.reset_index().melt(id_vars="Date", var_name="ticker", value_name="close")
     out = out.rename(columns={"Date": "date"}).dropna(subset=["close"])

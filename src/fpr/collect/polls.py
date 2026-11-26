@@ -96,9 +96,15 @@ def parse_sample_size(text: object) -> int | None:
 
 def normalize_candidate(label: str) -> str:
     """Strip party tags ('Le Pen RN', 'Mélenchon (LFI)') and restore full names."""
-    name = PARTY_SUFFIX.sub("", _clean(label)).strip()
-    name = re.sub(r"-\s+", "-", re.sub(r"\s+", " ", name))  # 'Dupont- Aignan'
-    return config.full_name_by_surname().get(name, name)
+    name = re.sub(r"-\s+", "-", re.sub(r"\s+", " ", _clean(label)))  # 'Dupont- Aignan'
+    known = config.full_name_by_surname()
+    tokens = name.split(" ")
+    for k in range(len(tokens), 0, -1):  # 'Bayrou MoDem' -> 'Bayrou'
+        prefix = " ".join(tokens[:k])
+        if prefix in known:
+            return known[prefix]
+    stripped = PARTY_SUFFIX.sub("", name).strip()
+    return known.get(stripped, stripped)
 
 
 def _flatten_columns(df: pd.DataFrame) -> pd.DataFrame:
@@ -123,6 +129,9 @@ def parse_poll_page(html: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     soup = BeautifulSoup(html, "lxml")
     poll_rows: list[dict] = []
     event_rows: list[dict] = []
+    # Scenario numbers are counted over the whole page: the same poll can be
+    # split across several tables (e.g. one table per hypothesis in 2017).
+    scenario_counter: dict[tuple, int] = {}
 
     for table in soup.find_all("table", class_="wikitable"):
         h2 = table.find_previous("h2")
@@ -147,7 +156,6 @@ def parse_poll_page(html: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         candidates = {c: normalize_candidate(c) for c in cand_cols}
         matchup = " vs. ".join(candidates.values()) if rnd == 2 else None
 
-        scenario_counter: dict[tuple, int] = {}
         for _, row in df.iterrows():
             firm = _clean(row[firm_col])
             dates = parse_fieldwork(row[date_col])
@@ -159,7 +167,7 @@ def parse_poll_page(html: str) -> tuple[pd.DataFrame, pd.DataFrame]:
                 continue
             if dates is None or "election" in firm.lower():
                 continue  # actual results / malformed rows
-            key = (firm, dates, matchup)
+            key = (rnd, firm, dates, matchup)
             scenario_counter[key] = scenario_counter.get(key, 0) + 1
             for col, cand in candidates.items():
                 share = parse_share(row[col])

@@ -127,6 +127,41 @@ POLYMARKET_EVENTS = (
 )
 POLYMARKET_MIN_VOLUME = 50_000  # USD; ignore illiquid long-shot contracts
 
+# ---------------------------------------------------------------------------
+# EUR/CHF (flight-to-safety control), ECB reference rate via Bundesbank
+# ---------------------------------------------------------------------------
+EURCHF_SERIES = ("BBEX3", "D.CHF.EUR.BB.AC.000")
+
+# ---------------------------------------------------------------------------
+# Manifold (play-money prediction market, second opinion on Polymarket)
+# ---------------------------------------------------------------------------
+MANIFOLD_API = "https://api.manifold.markets/v0"
+MANIFOLD_MARKETS = {
+    # slug -> short label. Binary market, ~100 traders.
+    "will-marine-le-pen-win-the-2027-fre": "Marine Le Pen wins",
+}
+
+# ---------------------------------------------------------------------------
+# GDELT DOC 2.0 (news coverage volume and tone, ~3 months rolling window)
+# ---------------------------------------------------------------------------
+GDELT_DOC_API = "https://api.gdeltproject.org/api/v2/doc/doc"
+GDELT_PAUSE_SECONDS = 6  # GDELT asks for at most one request every 5 seconds
+
+# ---------------------------------------------------------------------------
+# YouTube Data API v3 (free key, 10,000 units/day)
+# ---------------------------------------------------------------------------
+YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
+# Official channels, identified by channel id (handles can be squatted: e.g.
+# @ZemmourEric is a parody channel). Only ids checked by hand are listed.
+YOUTUBE_CHANNELS = {
+    "Jean-Luc Mélenchon": "UCk-_PEY3iC6DIGJKuoEe9bw",   # @jlmelenchon
+    "Marine Le Pen": "UCU3z3px1_RCqYBwrs8LJVWg",        # @MarineLePenOfficiel
+}
+
+# Wikipedia editions for page views: French = domestic attention,
+# English = international (investor) attention.
+WIKI_PROJECTS = ("fr.wikipedia", "en.wikipedia")
+
 
 # Bloc of candidates that appear in polls but are not tracked individually.
 EXTRA_BLOCS = {
@@ -170,7 +205,28 @@ EXTRA_BLOCS = {
     "Jean-Christophe Lagarde": "centre",
     "Éric Piolle": "left",
     "Hélène Thouy": "other",
+    "Alain Juppé": "right",
+    "Nicolas Sarkozy": "right",
+    "Jean-François Copé": "right",
+    "Nathalie Kosciusko-Morizet": "right",
+    "Michèle Alliot-Marie": "right",
+    "Henri Guaino": "right",
+    "Philippe de Villiers": "far_right",
+    "Manuel Valls": "left",
+    "Vincent Peillon": "left",
+    "Martine Aubry": "left",
+    "Cécile Duflot": "left",
+    "Eva Joly": "left",
+    "Pierre Larrouturou": "left",
+    "Sylvia Pinel": "left",
+    "Nicolas Hulot": "left",
+    "Olivier Besancenot": "radical_left",
+    "Rama Yade": "centre",
+    "Charlotte Marchandise": "other",
 }
+
+# Labels used in poll tables that are not "First Last" or a surname.
+NAME_ALIASES = {"NKM": "Nathalie Kosciusko-Morizet", "Villiers": "Philippe de Villiers"}
 
 
 def bloc_of() -> dict[str, str]:
@@ -189,4 +245,5 @@ def full_name_by_surname() -> dict[str, str]:
         _, _, last = name.partition(" ")
         out[last] = name
         out[name] = name
+    out.update(NAME_ALIASES)
     return out
