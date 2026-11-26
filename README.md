@@ -1,0 +1,1 @@
+# french-political-risk-2027
