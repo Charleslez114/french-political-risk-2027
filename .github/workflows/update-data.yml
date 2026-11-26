@@ -1,0 +1,31 @@
+name: update-data
+
+on:
+  schedule:
+    - cron: "17 19 * * 1-5"   # weekdays 19:17 UTC, after European market close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[all]"
+      - name: Collect data
+        env:
+          WEBSTAT_API_KEY: ${{ secrets.WEBSTAT_API_KEY }}
+        # A failing source (e.g. Google Trends rate limit) must not block the others.
+        run: python scripts/collect.py || echo "Some sources failed, see log"
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%d)"
+          git push
