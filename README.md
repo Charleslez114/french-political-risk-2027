@@ -14,7 +14,12 @@ This project measures how the risk premium on French government debt (the **OAT�
 
 The 2017 and 2022 campaigns and the June 2024 dissolution serve as out-of-sample backtests.
 
-> Status: the data pipeline is done, tested, and updated daily by GitHub Actions. The analysis notebooks are in progress (see [Roadmap](#roadmap)).
+The project has two stages:
+
+1. **Explain**: identify the causal effect of political news on the spread, including on its tails (Section 3.2).
+2. **Forecast**: a probabilistic forecasting system for the spread, with an **election-scenario engine** driven by prediction-market probabilities (Section 3.3).
+
+> Status: the data pipeline is done, tested, and updated daily by GitHub Actions. The analysis and forecasting stages are in progress (see [Roadmap](#roadmap)).
 
 ---
 
@@ -29,6 +34,8 @@ Markets priced a political risk premium on French debt in the 2017 campaign and 
 | **H3** | Campaign events (declarations, withdrawals, debates, legal rulings) move the spread and French banks. | Event study with abnormal changes |
 | **H4** | International attention (English Wikipedia) matters more for the spread than domestic attention, because foreign investors hold about half of French debt. | Compare FR vs EN page-view coefficients |
 | **H5** | The 2027 relationship looks like 2017 and 2022. | Same models re-estimated on past campaigns |
+| **H6** | Political risk shows up in the **tails** of spread changes more than in their mean. | Quantile regression, tail dependence with copulas |
+| **H7** | Political signals improve **probabilistic** forecasts of the spread over a random walk. | Walk-forward evaluation, CRPS, Diebold–Mariano test |
 
 ## 2. Data
 
@@ -78,34 +85,93 @@ All sources are free. Two optional keys (both free) unlock the official French y
 **Poll index**
 1. Each poll scenario becomes a vector of first-round shares, aggregated by **political bloc** (`config.py`, 77 candidates mapped since 2012). The main variable is the `anti_system` share: far right, Frexit sovereignists and radical left.
 2. Several scenarios of the same poll are averaged, so each poll counts once.
-3. A daily poll average is built from a **rolling median over 14 days**, dated at the end of fieldwork. It is compared with a precision-weighted mean (weights ∝ √n) and a local-level **Kalman filter** that also estimates **house effects** per pollster.
+3. The main poll signal comes from a **Kalman filter** (state-space model). The "true" voting intention is a hidden state following a random walk. Each published poll is a noisy measurement of it, with a sampling variance that depends on the sample size, plus a **house effect** for each pollster, estimated jointly. A 14-day rolling median serves as a simple benchmark.
 
 **Attention and media**
 - Log page views, GDELT share of coverage (`articles / norm`), YouTube views. All are normalised per candidate and aggregated by bloc like the polls.
 - Google Trends batches are chain-linked through a common anchor term (`trends.rescale_batches`), because each request is normalised separately.
 - A **composite attention index** is the first principal component of the standardised attention series. It reduces noise and avoids cherry-picking a single source.
 
-### 3.2 Econometrics
+### 3.2 Stage 1: explaining the spread
 
-| Step | Why |
+The spread moves for many reasons (ECB policy, budget news, ratings), and polls arrive at irregular dates. A simple correlation would prove nothing. The methods below aim to **isolate the political component** of the spread, from the most robust to the most exploratory.
+
+**a. Identification through poll surprises (core result)**
+- A poll **surprise** is the gap between a newly published poll and the Kalman-filter expectation on the eve of its publication.
+- The spread change is then measured in a **narrow window** around the publication date, and regressed on the surprise, controlling for Bund, Italian spread and EUR/CHF moves.
+- This is the high-frequency identification used for central-bank announcements: within a narrow window few other things move, so the effect can be read as **causal**. The expected part of a poll is already priced, so only the surprise should move markets.
+
+**b. Long-run relationship: cointegration**
+- ADF and KPSS tests on every series. Regressing non-stationary levels on each other produces **spurious correlations**.
+- If the spread and the anti-system share are both I(1), test for **cointegration** (Engle–Granger, Johansen). If they are cointegrated, an **error-correction model** gives the long-run elasticity ("+1 poll point = +x bp of spread") and the speed of return to equilibrium.
+- Otherwise: regression in weekly first differences, with **Newey–West** standard errors.
+
+**c. Dynamics: who leads whom**
+- **VAR and Granger causality** (lags chosen by AIC/BIC): do Polymarket, attention and media lead the polls, and the polls lead the spread? (H2, H4)
+- **Local projections** (Jordà, 2005): response of the spread to a poll shock at horizons of 1 to 8 weeks. They are more robust to misspecification than VAR impulse responses.
+
+**d. Event study**
+- Constant-mean model, estimation window [−60, −11] days, event window [−1, +3]. Abnormal spread and French bank moves around campaign events and the June 2024 dissolution (H3).
+
+**e. Tail risk (H6)**
+- **Quantile regression**: does a political shock move the 95th percentile of spread changes more than the median?
+- **Copulas**: tail dependence between poll surprises and spread shocks (Gaussian vs Student-t, Clayton and Gumbel copulas). A Gaussian copula has no tail dependence, so a better fit of the t or Gumbel copula is evidence of a joint-crash risk.
+
+**f. Regimes**
+- Rolling 26-week β: is the market more sensitive to polls as the election gets closer?
+- **Markov-switching regression**: does the market ignore politics in calm periods and price it only in stress regimes (2017, June 2024)?
+
+**g. Robustness**
+- Same pipeline re-estimated on 2017 and 2022 (H5).
+- **Benjamini–Hochberg** correction, because many signals are tested and some will look significant by chance.
+
+### 3.3 Stage 2: forecasting system
+
+Forecasting the **level** of the OAT yield is notoriously hard: a random walk is very difficult to beat. The system therefore forecasts what is forecastable.
+
+**Target**
+- The **OAT–Bund spread**, not the raw OAT yield. The yield is mostly driven by the ECB and the Bund, while the spread is the French-specific part where political data has an edge.
+- Its **full distribution**, not a single number. For example: "80% probability that the spread stays between 65 and 95 bp, 5% risk above 120 bp". This is directly usable for risk management.
+- Horizons from 1 week to election day (April 2027).
+
+**Models**
+
+| Model | Role |
 |---|---|
-| ADF and KPSS tests on every series | Yields, spreads and poll shares are persistent. Regressing levels on levels produces **spurious correlations**, so all models use **first differences** at weekly frequency. |
-| Δspread_t = α + β·Δpoll_t + γ'·Δcontrols_t + ε_t | Controls: Italy–Germany spread, Euro Stoxx Banks, EUR/CHF, Bund level. They strip out euro-area and rates-level moves. **Newey–West** standard errors handle autocorrelation. |
-| Rolling 26-week β | Is the market more sensitive to polls as the election gets closer? |
-| Cross-correlations and **Granger causality** in a VAR (lags chosen by AIC/BIC) | Ordering of prediction markets, attention, media, polls and spread (H2). |
-| **Event study**: constant-mean model, estimation window [−60, −11] days, event window [−1, +3] | Abnormal spread and bank moves around campaign events (H3). |
-| Same pipeline on 2017 and 2022, plus the June 2024 dissolution | Out-of-sample check (H5). |
-| Multiple-testing correction (Benjamini–Hochberg) | Many signals are tested, so some will look significant by chance. |
+| Random walk, AR(1), historical mean | **Benchmarks**: every other model must beat them |
+| ARIMA–GARCH | Level and volatility of the spread |
+| Bayesian VAR with political variables | Joint dynamics of spread, polls and markets, with shrinkage to avoid overfitting |
+| Dynamic Nelson–Siegel | Whole OAT curve summarised by three factors (level, slope, curvature), each forecast separately |
+| Quantile gradient boosting | Non-linear use of alternative data, producing forecast intervals |
 
-### 3.3 Known limitations
+**Election-scenario engine**
+
+The distribution of the spread after the election is a **mixture of scenarios**:
+
+```
+P(spread) = Σ_i P(candidate i wins) × P(spread | candidate i wins)
+```
+
+- The weights P(candidate *i* wins) come from **Polymarket** (and Manifold as a cross-check), updated daily.
+- The conditional distributions P(spread | *i* wins) are calibrated on precedents: the 2017 campaign, the June 2024 dissolution and Italy in 2018 (M5S–Lega government), with expert stress scenarios as a complement.
+- Output, updated live: expected spread, intervals and tail risk. For example: "expected spread 85 bp, but a 150 bp tail in the Le Pen scenario".
+
+**Evaluation**
+- **Walk-forward validation**: the model is re-estimated at each date using only data available at that date, which rules out look-ahead bias.
+- Point forecasts: RMSE and MAE. Distributions: **pinball loss** and **CRPS**.
+- **Diebold–Mariano test** against the random walk.
+- Backtest of the spread's Value-at-Risk with the **Kupiec** and **Christoffersen** tests.
+
+### 3.4 Known limitations
 
 - **Timing mismatch**: TEC 10 is fixed around 10:00 CET while the Bund yield is end-of-day. Weekly aggregation reduces this noise.
 - **Polls are not daily**, they have pollster-specific biases, and Wikipedia transcriptions can contain errors.
-- **Confounders**: ECB policy (TPI), budget news and rating actions also move the spread. Controls absorb euro-area moves but not French fiscal news. The event study helps separate the two.
+- **Confounders**: budget news and rating actions also move the spread. Controls absorb euro-area moves but not French fiscal news. The surprise design and the event study help separate the two.
+- **Regime break**: since 2022 the ECB's Transmission Protection Instrument (TPI) can cap spread widening, so pre-2022 data is not fully comparable. Models include a post-2022 regime.
+- **Few events**: three elections and one dissolution. Models stay parsimonious and the results are **evidence, not proof**.
 - **Prediction markets**: limited liquidity on minor candidates and a mostly non-French trader base (Polymarket access is restricted in France). Manifold uses play money.
 - **Attention is not support**: page views and news volume rise for scandals as well as momentum. GDELT tone and Wikipedia reverts help tell them apart, imperfectly.
 - **Google Trends** is sampled and re-normalised on every request, and it rate-limits CI runners, so its series has gaps.
-- Few independent campaigns (2017, 2022, 2027): results are **evidence, not proof** of a causal effect.
 
 ## 4. Repository structure
 
@@ -176,14 +242,22 @@ For the daily GitHub Actions job, add the keys as repository secrets: Settings �
 - [ ] Headline sentiment with a French language model (CamemBERT) on GDELT article titles, compared with GDELT's dictionary-based tone
 - [ ] "Fiscal promise index": cost of each programme from published costings, and an NLP score of fiscal commitments in manifestos
 
-**Analysis**
+**Stage 1: explaining the spread**
 - [ ] `01_data_quality.ipynb`: coverage, missing data, poll counts by pollster
-- [ ] `02_poll_aggregation.ipynb`: rolling median vs Kalman filter, house effects
-- [ ] `03_spread_regressions.ipynb`: H1 and H4
-- [ ] `04_lead_lag.ipynb`: H2, cross-correlations, Granger causality
-- [ ] `05_event_study.ipynb`: H3, campaign events and the June 2024 dissolution
-- [ ] `06_backtest_2017_2022.ipynb`: H5
-- [ ] Streamlit dashboard tracking the campaign until April 2027
+- [ ] `02_poll_kalman.ipynb`: state-space poll aggregation and house effects
+- [ ] `03_poll_surprises.ipynb`: high-frequency identification of the political effect (core result)
+- [ ] `04_cointegration_ecm.ipynb`: stationarity, cointegration, error-correction model (H1)
+- [ ] `05_lead_lag.ipynb`: Granger causality and local projections (H2, H4)
+- [ ] `06_event_study.ipynb`: campaign events and the June 2024 dissolution (H3)
+- [ ] `07_tail_risk.ipynb`: quantile regression and copulas (H6)
+- [ ] `08_regimes_backtest.ipynb`: Markov-switching, 2017 and 2022 backtests (H5)
+
+**Stage 2: forecasting system**
+- [ ] French yield curve (TEC 1 to 30 years) for the dynamic Nelson–Siegel model
+- [ ] Benchmarks and walk-forward evaluation framework
+- [ ] ARIMA–GARCH, Bayesian VAR, quantile gradient boosting (H7)
+- [ ] Election-scenario engine driven by Polymarket probabilities
+- [ ] Streamlit dashboard with live forecasts until April 2027
 
 ## Data licences
 
