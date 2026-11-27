@@ -2,6 +2,9 @@
 
 [![tests](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/tests.yml/badge.svg)](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/tests.yml)
 [![data](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/update-data.yml/badge.svg)](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/update-data.yml)
+[![site](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/site.yml/badge.svg)](https://github.com/Charleslez114/french-political-risk-2027/actions/workflows/site.yml)
+
+**[Live dashboard](https://charleslez114.github.io/french-political-risk-2027/)** (all collected data and results, updated daily) · **[Full results report](reports/ANALYSIS.md)**
 
 **Do markets price the 2027 French presidential election, and does free alternative data see it coming first?**
 
@@ -19,7 +22,18 @@ The project has two stages:
 1. **Explain**: identify the causal effect of political news on the spread, including on its tails (Section 3.2).
 2. **Forecast**: a probabilistic forecasting system for the spread, with an **election-scenario engine** driven by prediction-market probabilities (Section 3.3).
 
-> Status: the data pipeline is done, tested, and updated daily by GitHub Actions. The analysis and forecasting stages are in progress (see [Roadmap](#roadmap)).
+> Status: data collection, Stage 1 and Stage 2 are implemented, tested (85 offline tests) and re-run every day by GitHub Actions, which also republishes the dashboard.
+
+## Key results so far
+
+Numbers from the latest run; every table is in [`reports/ANALYSIS.md`](reports/ANALYSIS.md) and on the [dashboard](https://charleslez114.github.io/french-political-risk-2027/).
+
+- **Polls are priced, events are not.** A 1-point surprise in the anti-system poll share moves the spread by **+0.01 bp** (95% CI −0.15 to +0.17, 298 publication days, placebo tests flat). By contrast, the **June 2024 dissolution** widened the spread by **+13.9 bp** in five days (t = 4.9) and cost French banks **−6.4%** against euro-area banks (t = −4.8). The 2017 first round produced a **−19.9 bp** relief rally (t = −2.6).
+- **No stable long-run link between polls and the spread.** The long-run slope is −1.5 bp per point in 2017, −0.2 in 2022 (not cointegrated) and −2.1 in 2027, with wrong signs and unstable magnitudes. None of the poll, attention or Granger tests survive the Benjamini–Hochberg correction. Polls and attention are linked: weekly poll changes Granger-cause English Wikipedia page views (p = 0.001), and the reverse is borderline (p = 0.05).
+- **Forecasting: modest gains at short horizons only.** ARIMA–GARCH and the Bayesian VAR beat the random walk by **3–4% in CRPS at 1 week** (Diebold–Mariano p ≈ 0.09–0.11, so not significant at 5%). The random walk is best at 13 weeks, and dynamic Nelson–Siegel does not beat it on the 10-year yield. The GARCH 95% VaR passes the Kupiec and Christoffersen tests at every horizon.
+- **Election scenarios are driven by assumptions, so they are shown as a range.** With Polymarket at 45% for a far-right win, the expected spread after the election is **88 bp** using the June 2024 analogue and **174 bp** using Italy 2018. The probability of exceeding 150 bp goes from **3%** to **59%** depending on the analogue.
+
+These results are evidence about a short sample, not proof. Section 3.4 lists the limitations.
 
 ---
 
@@ -191,10 +205,27 @@ french-political-risk-2027/
 │       ├── youtube.py       # YouTube coverage and channel statistics
 │       ├── trends.py        # Google Trends with batch chain-linking
 │       └── equities.py      # CAC 40, French banks, controls
+│   ├── analysis/            # Stage 1
+│   │   ├── data.py          # analysis-ready series, data cleaning
+│   │   ├── kalman.py        # poll aggregation with house effects
+│   │   ├── surprises.py     # high-frequency identification
+│   │   ├── timeseries.py    # unit roots, ECM, Granger, local projections, quantiles, Markov switching, BH
+│   │   ├── events.py        # event study
+│   │   ├── copulas.py       # Gaussian, Student-t, Clayton, Gumbel by maximum likelihood
+│   │   └── stage1.py        # pipeline
+│   ├── forecast/            # Stage 2
+│   │   ├── models.py        # benchmarks, ARIMA-GARCH, Bayesian VAR, quantile boosting
+│   │   ├── nelson_siegel.py # dynamic Nelson-Siegel curve model
+│   │   ├── evaluation.py    # walk-forward, CRPS, Diebold-Mariano, Kupiec, Christoffersen
+│   │   ├── scenarios.py     # election-scenario engine
+│   │   └── stage2.py        # pipeline
+│   └── report/              # reports/ANALYSIS.md and the dashboard
 ├── scripts/collect.py       # CLI: collect all or some sources
+├── scripts/run_analysis.py  # CLI: run Stage 1 and 2, write reports/ and site/
 ├── tests/                   # offline tests on recorded API responses
 ├── data/raw/                # collected data (updated daily by GitHub Actions)
-└── .github/workflows/       # tests and daily data update
+├── reports/                 # ANALYSIS.md, results.json, tables/*.csv (regenerated daily)
+└── .github/workflows/       # tests, daily data update + analysis, dashboard deployment
 ```
 
 Each collector separates **pure parsers** (`parse_*`, unit-tested on recorded API responses, see `tests/fixtures/README.md`) from **network fetchers** (`fetch_*`). The test suite therefore runs offline and in CI. The poll parser is validated on the full 2017, 2022 and 2027 pages: about 17,000 rows, every candidate mapped to a bloc, first-round scenarios summing to between 93% and 106%.
@@ -210,12 +241,15 @@ pip install -e ".[all]"
 export WEBSTAT_API_KEY=...   # webstat.banque-france.fr, for French yields after mid-2026
 export YOUTUBE_API_KEY=...   # Google Cloud console, YouTube Data API v3
 
-python scripts/collect.py                              # everything
+python scripts/collect.py                              # collect everything
 python scripts/collect.py --sources rates polls news   # a subset
+python scripts/run_analysis.py                         # Stage 1 + 2, reports/ and site/index.html (~5 min)
+python scripts/run_analysis.py --no-forecast           # Stage 1 only (~10 s)
 pytest                                                 # offline test suite
 ```
 
 For the daily GitHub Actions job, add the keys as repository secrets: Settings → Secrets and variables → Actions.
+The dashboard is deployed by the `site` workflow once GitHub Pages is enabled: Settings → Pages → Source: **GitHub Actions**.
 
 | Output in `data/raw/` | Content |
 |---|---|
@@ -227,6 +261,7 @@ For the daily GitHub Actions job, add the keys as repository secrets: Settings �
 | `news_gdelt.csv` | Article counts, total French-language volume, tone |
 | `youtube_coverage.csv`, `youtube_channels.csv` | Video coverage and channel statistics |
 | `google_trends.csv` | Search interest |
+| `tec_curve.csv` | French yield curve, 1 to 30 years |
 
 ## Roadmap
 
@@ -243,21 +278,27 @@ For the daily GitHub Actions job, add the keys as repository secrets: Settings �
 - [ ] "Fiscal promise index": cost of each programme from published costings, and an NLP score of fiscal commitments in manifestos
 
 **Stage 1: explaining the spread**
-- [ ] `01_data_quality.ipynb`: coverage, missing data, poll counts by pollster
-- [ ] `02_poll_kalman.ipynb`: state-space poll aggregation and house effects
-- [ ] `03_poll_surprises.ipynb`: high-frequency identification of the political effect (core result)
-- [ ] `04_cointegration_ecm.ipynb`: stationarity, cointegration, error-correction model (H1)
-- [ ] `05_lead_lag.ipynb`: Granger causality and local projections (H2, H4)
-- [ ] `06_event_study.ipynb`: campaign events and the June 2024 dissolution (H3)
-- [ ] `07_tail_risk.ipynb`: quantile regression and copulas (H6)
-- [ ] `08_regimes_backtest.ipynb`: Markov-switching, 2017 and 2022 backtests (H5)
+- [x] Data cleaning (one-day source errors) and analysis-ready panel
+- [x] Kalman poll aggregation with house effects
+- [x] Poll surprises with placebo tests (core result)
+- [x] Unit roots, cointegration and error-correction models by campaign (H1)
+- [x] Granger causality and local projections (H2, H4)
+- [x] Event study: elections, dissolution, government collapses, 2027 campaign timeline (H3)
+- [x] Quantile regression and copulas (H6)
+- [x] Markov-switching regimes, Benjamini–Hochberg correction
 
 **Stage 2: forecasting system**
-- [ ] French yield curve (TEC 1 to 30 years) for the dynamic Nelson–Siegel model
-- [ ] Benchmarks and walk-forward evaluation framework
-- [ ] ARIMA–GARCH, Bayesian VAR, quantile gradient boosting (H7)
-- [ ] Election-scenario engine driven by Polymarket probabilities
-- [ ] Streamlit dashboard with live forecasts until April 2027
+- [x] French yield curve (TEC 1 to 30 years) and dynamic Nelson–Siegel model
+- [x] Benchmarks and walk-forward evaluation (CRPS, Diebold–Mariano, Kupiec, Christoffersen)
+- [x] ARIMA–GARCH, Bayesian VAR, quantile gradient boosting (H7)
+- [x] Election-scenario engine driven by Polymarket, with analogue sensitivity
+- [x] Interactive dashboard on GitHub Pages, rebuilt daily
+
+**Next**
+- [ ] Webstat key for French yields after June 2026, so the spread covers the full 2027 campaign
+- [ ] Re-run the surprise design with Polymarket price jumps as the political shock
+- [ ] Poll surprise per bloc (far right vs radical left) and per pollster
+- [ ] Arcom speaking time, sponsorships ("parrainages"), headline sentiment with CamemBERT
 
 ## Data licences
 

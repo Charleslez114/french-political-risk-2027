@@ -1,0 +1,4 @@
+name,shift_bp,vol_multiplier,detail,key
+Macron elected (2017),-21.099999999999994,1.0,"spread 64 -> 43 bp, 21 Apr -> 8 May 2017",mainstream_2017
+"Dissolution (France, June 2024)",30.999999999999964,3.0984672414402388,spread 49 -> peak 80 bp within 20 trading days,dissolution_2024
+"M5S-Lega government (Italy, 2018)",178.70000000000002,2.7104135852750324,"IT-DE spread 129 -> peak 308 bp, Apr -> Dec 2018 (monthly)",italy_2018

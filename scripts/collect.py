@@ -40,6 +40,7 @@ def collect_rates(start: str, session) -> None:
     for name, fetch, keys in (
         ("fx_eurchf", lambda: rates.fetch_eurchf(start, session), ["date", "series"]),
         ("yields_monthly_ecb", lambda: rates.fetch_ecb_long_term(start=start[:7], session=session), ["date", "series"]),
+        ("tec_curve", lambda: rates.fetch_tec_curve(start, session), ["date", "maturity"]),
     ):
         try:
             upsert_csv(fetch(), name, keys=keys)

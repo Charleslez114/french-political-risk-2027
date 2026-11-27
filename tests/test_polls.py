@@ -107,3 +107,13 @@ def test_scenarios_are_unique_across_tables():
     df, _ = polls.parse_poll_page(html)
     assert sorted(df["scenario"].unique()) == [1, 2]
     assert df.groupby("scenario")["share"].sum().tolist() == [100.0, 100.0]
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [("BVA Archived 12 April 2017 at the Wayback Machine", "BVA"), ("Odoxa*", "Odoxa"),
+     ("Ifop-Fiducial Archived 5 May 2017 at the Wayback Machine", "Ifop"), ("Le Terrain***", "Le Terrain"),
+     ("Harris-Interactive", "Harris Interactive"), ("Ipsos-Sopra Steria", "Ipsos"), ("Cluster17", "Cluster17")],
+)
+def test_normalize_firm(raw, expected):
+    assert polls.normalize_firm(raw) == expected

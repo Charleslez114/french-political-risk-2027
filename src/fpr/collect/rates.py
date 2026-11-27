@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import io
 import os
+import re
 
 import pandas as pd
 import requests
@@ -52,6 +53,25 @@ def parse_dbnomics_json(payload: dict, series: str = "oat_10y") -> pd.DataFrame:
     ).dropna(subset=["value"])
     out["series"] = series
     return out[["date", "series", "value"]].reset_index(drop=True)
+
+
+def parse_dbnomics_curve(payload: dict) -> pd.DataFrame:
+    """Parse a DBnomics multi-series response of TEC maturities (long format)."""
+    frames = []
+    for doc in payload["series"]["docs"]:
+        m = re.search(r"FRMOYTEC(\d+)", doc["series_code"])
+        if not m:
+            continue
+        df = pd.DataFrame(
+            {
+                "date": pd.to_datetime(doc["period_start_day"]),
+                "value": pd.to_numeric(pd.Series(doc["value"]), errors="coerce"),
+            }
+        ).dropna(subset=["value"])
+        df["maturity"] = int(m.group(1))
+        frames.append(df)
+    out = pd.concat(frames, ignore_index=True)
+    return out[["date", "maturity", "value"]].sort_values(["date", "maturity"]).reset_index(drop=True)
 
 
 def parse_webstat_json(records: list[dict], series: str = "oat_10y") -> pd.DataFrame:
@@ -106,6 +126,15 @@ def fetch_eurchf(start: str = config.DEFAULT_START, session: requests.Session | 
     flow, key = config.EURCHF_SERIES
     url = config.BUNDESBANK_DATA_URL.format(flow=flow, key=key)
     return parse_bundesbank_csv(_bundesbank_csv(session, url, start), series="eurchf")
+
+
+def fetch_tec_curve(start: str = config.DEFAULT_START, session: requests.Session | None = None) -> pd.DataFrame:
+    """French TEC curve, 1 to 30 years (DBnomics mirror of Banque de France)."""
+    session = session or make_session()
+    ids = ",".join(f"BDF/FM/{config.TEC_SERIES.format(m=m)}" for m in config.TEC_MATURITIES)
+    resp = get(session, config.DBNOMICS_MULTI_URL, params={"series_ids": ids, "observations": 1, "format": "json"})
+    curve = parse_dbnomics_curve(resp.json())
+    return curve[curve["date"] >= start].reset_index(drop=True)
 
 
 def fetch_oat_10y_dbnomics(session: requests.Session | None = None) -> pd.DataFrame:

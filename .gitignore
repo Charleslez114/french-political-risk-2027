@@ -8,3 +8,5 @@ venv/
 .ipynb_checkpoints/
 data/interim/
 .DS_Store
+site/
+reports/tables/poll_index_daily.csv

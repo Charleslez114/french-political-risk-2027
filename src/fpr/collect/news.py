@@ -21,7 +21,6 @@ import pandas as pd
 import requests
 
 from fpr import config
-from fpr.http import get, make_session
 
 
 def gdelt_query(name: str) -> str:
@@ -54,25 +53,46 @@ def fetch_timeline(
     mode: str,
     timespan: str = "3months",
     session: requests.Session | None = None,
+    attempts: int = 4,
+    backoff: float = 30.0,
 ) -> dict:
-    session = session or make_session()
+    """One GDELT request. GDELT answers 429 (or a plain-text notice) when
+    called too often; fast automatic retries make it worse, so this waits
+    30 s, 60 s, 90 s between attempts instead."""
+    session = session or requests.Session()
+    session.headers.setdefault("User-Agent", config.USER_AGENT)
     params = {"query": gdelt_query(name), "mode": mode, "timespan": timespan, "format": "json"}
-    resp = get(session, config.GDELT_DOC_API, params=params)
-    if not resp.text.strip().startswith("{"):  # rate-limit notice is plain text
-        raise requests.HTTPError(f"GDELT returned a non-JSON answer: {resp.text[:120]}")
-    return resp.json()
+    last = ""
+    for i in range(attempts):
+        resp = session.get(config.GDELT_DOC_API, params=params, timeout=60)
+        if resp.status_code == 200 and resp.text.strip().startswith("{"):
+            return resp.json()
+        last = f"HTTP {resp.status_code}: {resp.text[:100]}"
+        time.sleep(backoff * (i + 1))
+    raise requests.HTTPError(f"GDELT unavailable for {name!r} ({mode}): {last}")
 
 
 def fetch_all(timespan: str = "3months", session: requests.Session | None = None) -> pd.DataFrame:
-    session = session or make_session()
-    frames = []
+    """All candidates; a candidate that keeps failing is skipped, the run fails
+    only if no candidate could be collected."""
+    session = requests.Session()  # no urllib3 retries: they hammer GDELT on 429
+    frames, failed = [], []
     for cand in config.CANDIDATES:
-        vol = parse_timeline(fetch_timeline(cand.name, "timelinevolraw", timespan, session), "articles")
-        time.sleep(config.GDELT_PAUSE_SECONDS)
-        tone = parse_timeline(fetch_timeline(cand.name, "timelinetone", timespan, session), "tone")
-        time.sleep(config.GDELT_PAUSE_SECONDS)
+        try:
+            vol = parse_timeline(fetch_timeline(cand.name, "timelinevolraw", timespan, session), "articles")
+            time.sleep(config.GDELT_PAUSE_SECONDS)
+            tone = parse_timeline(fetch_timeline(cand.name, "timelinetone", timespan, session), "tone")
+            time.sleep(config.GDELT_PAUSE_SECONDS)
+        except requests.RequestException as exc:
+            failed.append(cand.name)
+            print(f"[news] {exc}")
+            continue
         df = vol.merge(tone, on="date", how="outer")
         df["candidate"] = cand.name
         frames.append(df)
+    if not frames:
+        raise RuntimeError(f"GDELT unavailable for every candidate ({len(failed)} failed)")
+    if failed:
+        print(f"[news] skipped: {', '.join(failed)}")
     out = pd.concat(frames, ignore_index=True)
     return out[["date", "candidate", "articles", "norm", "tone"]]

@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-11-27T10:33+00:00",
+  "spread_bp": 69.99999999999997,
+  "spread_date": "2026-06-19",
+  "anti_system_share": 57.56482434039316,
+  "anti_system_date": "2026-11-18",
+  "surprise_coef": 0.014215875419201031,
+  "surprise_p": 0.8610839913398003,
+  "surprise_n": 298,
+  "scenario_expected_spread": 130.9665293276744,
+  "scenario_p_above_150": 0.30755,
+  "scenario_weights": {
+    "mainstream": 0.41449275362318844,
+    "far_right": 0.44541062801932374,
+    "radical_left": 0.14009661835748793
+  },
+  "errors": {}
+}

@@ -1,0 +1,11 @@
+series,form,n,adf_p,kpss_p,verdict
+spread_bp,level,546,0.35799536478017313,0.01,unit root
+spread_bp,diff,545,9.300914116584674e-29,0.1,stationary
+bund_10y,level,569,0.9689256277836101,0.01,unit root
+bund_10y,diff,568,4.0973781333502895e-18,0.1,stationary
+poll_2017,level,68,0.27939633298569244,0.1,ambiguous
+poll_2017,diff,67,2.5879122142870655e-09,0.1,stationary
+poll_2022,level,234,0.16414293646663408,0.01,unit root
+poll_2022,diff,233,2.649022888833378e-27,0.1,stationary
+poll_2027,level,169,0.049601973778778875,0.01,ambiguous
+poll_2027,diff,168,2.786279661693988e-14,0.1,stationary

@@ -1,0 +1,51 @@
+name: site
+
+# Rebuilds the analysis and publishes the dashboard on GitHub Pages:
+# after every daily data update, on code changes, or on demand.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+
+on:
+  workflow_run:
+    workflows: ["update-data"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/**", "pyproject.toml", ".github/workflows/site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # latest data, including the commit made by update-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[analysis]"
+      - name: Run the analysis and build the dashboard
+        # The walk-forward evaluation is cached in reports/tables and only re-run when new spread data arrives.
+        run: python scripts/run_analysis.py || echo "Some analyses failed, see the log and reports/ANALYSIS.md"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

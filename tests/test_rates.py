@@ -44,3 +44,9 @@ def test_spread_in_basis_points():
     spread = rates.build_spread(yields)
     assert len(spread) == 1  # only days with both yields
     assert spread.loc[0, "spread_bp"] == pytest.approx(71.0)
+
+
+def test_dbnomics_curve(fixture_text):
+    df = rates.parse_dbnomics_curve(json.loads(fixture_text("dbnomics_tec_curve.json")))
+    assert sorted(df["maturity"].unique()) == [1, 2, 3, 5, 7, 10, 15, 20, 30]
+    assert df["value"].notna().all()  # 'NA' strings are dropped

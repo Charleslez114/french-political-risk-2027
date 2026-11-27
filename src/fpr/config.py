@@ -77,6 +77,11 @@ WEBSTAT_EXPORT_URL = (
 # DBnomics mirrors Webstat without an API key (history; may lag the source).
 DBNOMICS_SERIES_URL = "https://api.db.nomics.world/v22/series/BDF/FM/D.FR.EUR.FR2.BB.FRMOYTEC10.HSTA"
 
+# French constant-maturity curve (TEC 1 to 30 years), for the Nelson-Siegel model.
+TEC_MATURITIES = (1, 2, 3, 5, 7, 10, 15, 20, 30)
+DBNOMICS_MULTI_URL = "https://api.db.nomics.world/v22/series"
+TEC_SERIES = "D.FR.EUR.FR2.BB.FRMOYTEC{m}.HSTA"
+
 # Germany: yield of the current 10-year Bund (daily, Bundesbank).
 BUND_10Y_SERIES = ("BBSSY", "D.REN.EUR.A630.000000WT1010.A")
 BUNDESBANK_DATA_URL = "https://api.statistiken.bundesbank.de/rest/data/{flow}/{key}"

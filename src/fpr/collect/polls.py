@@ -42,6 +42,24 @@ def _clean(text: object) -> str:
     return FOOTNOTE.sub("", str(text)).replace("\xa0", " ").strip()
 
 
+ARCHIVE_NOTE = re.compile(r"\s*Archived .*$")
+FIRM_ALIASES = {
+    "Ifop-Fiducial": "Ifop",
+    "Ifop/Hexagone": "Ifop",
+    "Ipsos-Sopra Steria": "Ipsos",
+    "Harris-Interactive": "Harris Interactive",
+    "OpinionWay-Kéa": "OpinionWay",
+    "TNS Sofres": "Kantar",
+    "Kantar Sofres": "Kantar",
+}
+
+
+def normalize_firm(name: object) -> str:
+    """'BVA Archived 12 April 2017 at the Wayback Machine' -> 'BVA', 'Odoxa*' -> 'Odoxa'."""
+    firm = ARCHIVE_NOTE.sub("", _clean(name)).rstrip("*").strip()
+    return FIRM_ALIASES.get(firm, firm)
+
+
 def parse_fieldwork(text: str) -> tuple[date, date] | None:
     """Parse Wikipedia fieldwork dates.
 
@@ -157,7 +175,7 @@ def parse_poll_page(html: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         matchup = " vs. ".join(candidates.values()) if rnd == 2 else None
 
         for _, row in df.iterrows():
-            firm = _clean(row[firm_col])
+            firm = normalize_firm(row[firm_col])
             dates = parse_fieldwork(row[date_col])
             if firm in {"", "Polling firm"}:
                 # Full-width campaign event row: same text in every cell.

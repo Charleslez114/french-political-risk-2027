@@ -23,10 +23,12 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         # A failing source (e.g. Google Trends rate limit) must not block the others.
         run: python scripts/collect.py || echo "Some sources failed, see log"
+      - name: Run the analysis
+        run: python scripts/run_analysis.py || echo "Some analyses failed, see reports/ANALYSIS.md"
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw
+          git add data/raw reports
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%Y-%m-%d)"
           git push
