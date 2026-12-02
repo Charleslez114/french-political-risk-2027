@@ -1,11 +1,11 @@
 series,form,n,adf_p,kpss_p,verdict
 spread_bp,level,546,0.3579953647801729,0.01,unit root
 spread_bp,diff,545,9.300914116584674e-29,0.1,stationary
-bund_10y,level,570,0.9686415271976393,0.01,unit root
-bund_10y,diff,569,3.823375354213657e-18,0.1,stationary
+bund_10y,level,570,0.9721281683383083,0.01,unit root
+bund_10y,diff,569,3.2473023308791604e-18,0.1,stationary
 poll_2017,level,68,0.279396332985692,0.1,ambiguous
 poll_2017,diff,67,2.587912214287028e-09,0.1,stationary
-poll_2022,level,234,0.1641429364666338,0.01,unit root
+poll_2022,level,234,0.16414293646663408,0.01,unit root
 poll_2022,diff,233,2.649022888833378e-27,0.1,stationary
-poll_2027,level,169,0.04953832416781544,0.01,ambiguous
-poll_2027,diff,168,2.702185658852646e-14,0.1,stationary
+poll_2027,level,169,0.05337038086699591,0.01,unit root
+poll_2027,diff,168,2.878497845843041e-14,0.1,stationary
