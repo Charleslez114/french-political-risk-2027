@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:13+00:00",
+  "generated_at": "2026-12-03T21:46+00:00",
   "spread_bp": 69.99999999999997,
   "spread_date": "2026-06-19",
   "anti_system_share": 58.24938461658609,
@@ -7,12 +7,12 @@
   "surprise_coef": 0.01372359017607679,
   "surprise_p": 0.865879711580761,
   "surprise_n": 298,
-  "scenario_expected_spread": 135.16501456757905,
-  "scenario_p_above_150": 0.32371618580929046,
+  "scenario_expected_spread": 135.4311640321589,
+  "scenario_p_above_150": 0.3244,
   "scenario_weights": {
-    "mainstream": 0.38382352941176473,
-    "far_right": 0.4740196078431373,
-    "radical_left": 0.14215686274509803
+    "mainstream": 0.3814832767813863,
+    "far_right": 0.4779447406689287,
+    "radical_left": 0.1405719825496849
   },
   "errors": {}
 }

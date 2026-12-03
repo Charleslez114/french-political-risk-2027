@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-02T17:13+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-03T21:46+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **58.2%** (2026-11-28).
 
@@ -49,7 +49,7 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 570 | 0.972 | 0.010 | unit root |
+| bund_10y | level | 570 | 0.970 | 0.010 | unit root |
 | bund_10y | diff | 569 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
@@ -168,7 +168,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.084 | 0.553 | 2.001 | 0.747 | calm |
-| 1 | 0.272 | 0.648 | 6.300 | 0.253 | stress |
+| 1 | 0.273 | 0.647 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
@@ -246,13 +246,13 @@ VaR (95%, widening side) backtest:
 
 ### Election-scenario engine
 
-Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-02.
+Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-03.
 
 | scenario | weight | mean_shift_bp | median_spread | q05 | q95 |
 |---|---|---|---|---|---|
-| mainstream | 0.384 | -21.100 | 51.900 | 40.900 | 74.900 |
-| far_right | 0.474 | 104.850 | 220.712 | 90.439 | 284.919 |
-| radical_left | 0.142 | 104.850 | 228.944 | 90.439 | 284.919 |
+| mainstream | 0.381 | -21.100 | 51.900 | 40.900 | 74.900 |
+| far_right | 0.478 | 104.850 | 220.712 | 90.439 | 284.919 |
+| radical_left | 0.141 | 104.850 | 228.944 | 90.439 | 286.566 |
 
 Analogues measured from the data:
 
@@ -262,12 +262,12 @@ Analogues measured from the data:
 | dissolution_2024 | Dissolution (France, June 2024) | 31.000 | 3.098 | spread 49 -> peak 80 bp within 20 trading days |
 | italy_2018 | M5S-Lega government (Italy, 2018) | 178.700 | 2.710 | IT-DE spread 129 -> peak 308 bp, Apr -> Dec 2018 (monthly) |
 
-Expected spread: **135 bp**. P(> 80 bp) = 61%, P(> 100 bp) = 53%, P(> 120 bp) = 39%, P(> 150 bp) = 32%.
+Expected spread: **135 bp**. P(> 80 bp) = 61%, P(> 100 bp) = 53%, P(> 120 bp) = 40%, P(> 150 bp) = 32%.
 
 Sensitivity to the anti-system analogue:
 
 | anti_system_analogues | expected_spread | median | q95 | p_above_80 | p_above_100 | p_above_120 | p_above_150 |
 |---|---|---|---|---|---|---|---|
-| both | 135.306 | 102.760 | 278.334 | 0.613 | 0.519 | 0.395 | 0.324 |
-| france_2024_only | 89.354 | 93.959 | 141.486 | 0.604 | 0.427 | 0.172 | 0.028 |
-| italy_2018_only | 180.199 | 243.761 | 289.858 | 0.620 | 0.616 | 0.616 | 0.616 |
+| both | 135.576 | 102.760 | 278.334 | 0.615 | 0.523 | 0.398 | 0.326 |
+| france_2024_only | 89.490 | 93.959 | 145.006 | 0.606 | 0.429 | 0.172 | 0.028 |
+| italy_2018_only | 180.665 | 243.761 | 289.858 | 0.622 | 0.619 | 0.619 | 0.619 |
