@@ -17416,80 +17416,147 @@ election,round,matchup,firm,fieldwork_start,fieldwork_end,sample_size,scenario,c
 2027,1,,Ifop,2026-11-27,2026-11-30,1690.0,7,Éric Zemmour,3.5
 2027,2,David Lisnard vs. Marine Le Pen,Ifop,2026-11-27,2026-11-30,1694.0,1,David Lisnard,47.0
 2027,2,David Lisnard vs. Marine Le Pen,Ifop,2026-11-27,2026-11-30,1694.0,1,Marine Le Pen,53.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Bruno Retailleau,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,David Lisnard,16.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Fabien Roussel,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Gabriel Attal,5.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Jean-Luc Mélenchon,17.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Marine Le Pen,31.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Marine Tondelier,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Raphaël Glucksmann,9.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Édouard Philippe,6.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,1,Éric Zemmour,5.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Bruno Retailleau,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,David Lisnard,16.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Fabien Roussel,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Gabriel Attal,5.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Jean-Luc Mélenchon,17.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Marine Le Pen,31.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Raphaël Glucksmann,10.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Édouard Philippe,6.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,2,Éric Zemmour,5.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Bruno Retailleau,3.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,David Lisnard,18.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Fabien Roussel,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Jean-Luc Mélenchon,18.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Marine Le Pen,32.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Marine Tondelier,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Raphaël Glucksmann,10.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Édouard Philippe,8.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,3,Éric Zemmour,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Bruno Retailleau,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,David Lisnard,16.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Fabien Roussel,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Jean-Luc Mélenchon,18.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Marine Le Pen,32.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Raphaël Glucksmann,10.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Édouard Philippe,8.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,4,Éric Zemmour,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Bruno Retailleau,5.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,David Lisnard,16.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Fabien Roussel,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Gabriel Attal,6.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Jean-Luc Mélenchon,17.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Marine Le Pen,33.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Marine Tondelier,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Raphaël Glucksmann,11.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,5,Éric Zemmour,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Bruno Retailleau,4.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,David Lisnard,17.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Dominique de Villepin,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Fabien Roussel,2.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Gabriel Attal,6.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Jean-Luc Mélenchon,18.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Marine Le Pen,33.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Nathalie Arthaud,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Nicolas Dupont-Aignan,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Raphaël Glucksmann,11.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Teddy Riner,1.0
-2027,1,,Harris Interactive,2026-12-02,2026-12-04,2088.0,6,Éric Zemmour,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Bruno Retailleau,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,David Lisnard,16.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Fabien Roussel,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Gabriel Attal,5.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Jean-Luc Mélenchon,17.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Marine Le Pen,31.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Marine Tondelier,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Raphaël Glucksmann,9.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Édouard Philippe,6.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Éric Zemmour,5.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Bruno Retailleau,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,David Lisnard,16.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Fabien Roussel,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Gabriel Attal,5.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Jean-Luc Mélenchon,17.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Marine Le Pen,31.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Raphaël Glucksmann,10.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Édouard Philippe,6.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,2,Éric Zemmour,5.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Bruno Retailleau,3.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,David Lisnard,18.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Fabien Roussel,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Jean-Luc Mélenchon,18.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Marine Le Pen,32.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Marine Tondelier,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Raphaël Glucksmann,10.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Édouard Philippe,8.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,3,Éric Zemmour,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Bruno Retailleau,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,David Lisnard,16.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Fabien Roussel,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Jean-Luc Mélenchon,18.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Marine Le Pen,32.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Raphaël Glucksmann,10.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Édouard Philippe,8.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,4,Éric Zemmour,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Bruno Retailleau,5.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,David Lisnard,16.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Fabien Roussel,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Gabriel Attal,6.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Jean-Luc Mélenchon,17.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Marine Le Pen,33.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Marine Tondelier,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Raphaël Glucksmann,11.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,5,Éric Zemmour,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Bruno Retailleau,4.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,David Lisnard,17.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Dominique de Villepin,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Fabien Roussel,2.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Gabriel Attal,6.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Jean-Luc Mélenchon,18.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Marine Le Pen,33.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Nathalie Arthaud,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Nicolas Dupont-Aignan,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Raphaël Glucksmann,11.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Teddy Riner,1.0
+2027,1,,Harris Interactive,2026-12-02,2026-12-03,2103.0,6,Éric Zemmour,4.0
+2027,2,David Lisnard vs. Marine Le Pen,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,David Lisnard,50.0
+2027,2,Jean-Luc Mélenchon vs. Marine Le Pen,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Jean-Luc Mélenchon,31.0
+2027,2,David Lisnard vs. Marine Le Pen,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Marine Le Pen,50.0
+2027,2,Jean-Luc Mélenchon vs. Marine Le Pen,Harris Interactive,2026-12-02,2026-12-03,2103.0,1,Marine Le Pen,69.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Bruno Retailleau,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,David Lisnard,13.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Dominique de Villepin,2.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Fabien Roussel,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Gabriel Attal,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Jean-Luc Mélenchon,17.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Marine Le Pen,29.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Marine Tondelier,2.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Natacha Polony,1.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Nathalie Arthaud,0.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Nicolas Dupont-Aignan,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Raphaël Glucksmann,11.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Teddy Riner,1.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Édouard Philippe,7.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,1,Éric Zemmour,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,David Lisnard,15.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Dominique de Villepin,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Fabien Roussel,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Jean-Luc Mélenchon,17.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Marine Le Pen,30.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Marine Tondelier,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Nathalie Arthaud,0.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Nicolas Dupont-Aignan,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Raphaël Glucksmann,12.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Teddy Riner,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Édouard Philippe,9.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,2,Éric Zemmour,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,David Lisnard,17.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Dominique de Villepin,3.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Fabien Roussel,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Gabriel Attal,6.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Jean-Luc Mélenchon,17.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Marine Le Pen,30.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Marine Tondelier,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Nathalie Arthaud,0.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Nicolas Dupont-Aignan,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Raphaël Glucksmann,13.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Teddy Riner,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,3,Éric Zemmour,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Bruno Retailleau,7.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Dominique de Villepin,3.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Fabien Roussel,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Jean-Luc Mélenchon,17.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Marine Le Pen,33.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Marine Tondelier,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Nathalie Arthaud,0.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Nicolas Dupont-Aignan,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Raphaël Glucksmann,13.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Teddy Riner,2.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Édouard Philippe,12.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,4,Éric Zemmour,3.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Bruno Retailleau,9.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Dominique de Villepin,4.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Fabien Roussel,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Gabriel Attal,7.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Jean-Luc Mélenchon,17.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Marine Le Pen,34.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Marine Tondelier,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Nathalie Arthaud,0.5
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Nicolas Dupont-Aignan,2.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Raphaël Glucksmann,14.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Teddy Riner,3.0
+2027,1,,Ipsos,2026-11-26,2026-12-03,12490.0,5,Éric Zemmour,3.5

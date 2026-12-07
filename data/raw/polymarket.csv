@@ -14114,14 +14114,14 @@ date,event_slug,candidate,prob
 2026-12-06,next-french-presidential-election,Christine Lagarde,0.0055
 2026-12-06,next-french-presidential-election,Clémence Guetté,0.0005
 2026-12-06,next-french-presidential-election,Clémentine Autain,0.0005
-2026-12-06,next-french-presidential-election,David Lisnard,0.329
+2026-12-06,next-french-presidential-election,David Lisnard,0.3225
 2026-12-06,next-french-presidential-election,Dominique de Villepin,0.0115
-2026-12-06,next-french-presidential-election,Emmanuel Macron,0.008
+2026-12-06,next-french-presidential-election,Emmanuel Macron,0.009
 2026-12-06,next-french-presidential-election,Fabien Roussel,0.0005
 2026-12-06,next-french-presidential-election,François Asselineau,0.0005
 2026-12-06,next-french-presidential-election,François Baroin,0.0005
 2026-12-06,next-french-presidential-election,François Bayrou,0.0005
-2026-12-06,next-french-presidential-election,François Hollande,0.046
+2026-12-06,next-french-presidential-election,François Hollande,0.0495
 2026-12-06,next-french-presidential-election,François Ruffin,0.0005
 2026-12-06,next-french-presidential-election,Gabriel Attal,0.0025
 2026-12-06,next-french-presidential-election,Gérald Darmanin,0.0005
@@ -14133,7 +14133,7 @@ date,event_slug,candidate,prob
 2026-12-06,next-french-presidential-election,Laurent Wauquiez,0.0005
 2026-12-06,next-french-presidential-election,Lucie Castets,0.0005
 2026-12-06,next-french-presidential-election,Manuel Bompard,0.0005
-2026-12-06,next-french-presidential-election,Marine Le Pen,0.4115
+2026-12-06,next-french-presidential-election,Marine Le Pen,0.4105
 2026-12-06,next-french-presidential-election,Marine Tondelier,0.0005
 2026-12-06,next-french-presidential-election,Marion Maréchal,0.0005
 2026-12-06,next-french-presidential-election,Mathilde Panot,0.0005
@@ -14154,6 +14154,55 @@ date,event_slug,candidate,prob
 2026-12-06,next-french-presidential-election,Édouard Philippe,0.0195
 2026-12-06,next-french-presidential-election,Élisabeth Borne,0.0005
 2026-12-06,next-french-presidential-election,Éric Zemmour,0.0015
-2026-12-06,next-french-presidential-election-who-will-advance-to-the-2nd-round,David Lisnard,0.442
+2026-12-06,next-french-presidential-election-who-will-advance-to-the-2nd-round,David Lisnard,0.4395
 2026-12-06,next-french-presidential-election-who-will-advance-to-the-2nd-round,Jean-Luc Mélenchon,0.485
 2026-12-06,next-french-presidential-election-who-will-advance-to-the-2nd-round,Marine Le Pen,0.87
+2026-12-07,next-french-presidential-election,Bernard Cazeneuve,0.0005
+2026-12-07,next-french-presidential-election,Bruno Retailleau,0.0005
+2026-12-07,next-french-presidential-election,Carole Delga,0.0005
+2026-12-07,next-french-presidential-election,Christine Lagarde,0.0065
+2026-12-07,next-french-presidential-election,Clémence Guetté,0.0005
+2026-12-07,next-french-presidential-election,Clémentine Autain,0.0005
+2026-12-07,next-french-presidential-election,David Lisnard,0.3385
+2026-12-07,next-french-presidential-election,Dominique de Villepin,0.0175
+2026-12-07,next-french-presidential-election,Emmanuel Macron,0.0065
+2026-12-07,next-french-presidential-election,Fabien Roussel,0.0005
+2026-12-07,next-french-presidential-election,François Asselineau,0.0005
+2026-12-07,next-french-presidential-election,François Baroin,0.0005
+2026-12-07,next-french-presidential-election,François Bayrou,0.0005
+2026-12-07,next-french-presidential-election,François Hollande,0.0475
+2026-12-07,next-french-presidential-election,François Ruffin,0.0005
+2026-12-07,next-french-presidential-election,Gabriel Attal,0.0025
+2026-12-07,next-french-presidential-election,Gérald Darmanin,0.0005
+2026-12-07,next-french-presidential-election,Jean Castex,0.0005
+2026-12-07,next-french-presidential-election,Jean-Luc Mélenchon,0.145
+2026-12-07,next-french-presidential-election,Jordan Bardella,0.0155
+2026-12-07,next-french-presidential-election,Juan Branco,0.0005
+2026-12-07,next-french-presidential-election,Karim Bouamrane,0.0005
+2026-12-07,next-french-presidential-election,Laurent Wauquiez,0.0005
+2026-12-07,next-french-presidential-election,Lucie Castets,0.0005
+2026-12-07,next-french-presidential-election,Manuel Bompard,0.0005
+2026-12-07,next-french-presidential-election,Marine Le Pen,0.3965
+2026-12-07,next-french-presidential-election,Marine Tondelier,0.0005
+2026-12-07,next-french-presidential-election,Marion Maréchal,0.0005
+2026-12-07,next-french-presidential-election,Mathilde Panot,0.0005
+2026-12-07,next-french-presidential-election,Michel Barnier,0.0005
+2026-12-07,next-french-presidential-election,Natacha Polony,0.0005
+2026-12-07,next-french-presidential-election,Nicolas Dupont-Aignan,0.0005
+2026-12-07,next-french-presidential-election,Olivier Faure,0.0005
+2026-12-07,next-french-presidential-election,Raphaël Glucksmann,0.0145
+2026-12-07,next-french-presidential-election,Sarah Knafo,0.0015
+2026-12-07,next-french-presidential-election,Sylvain Durif,0.0005
+2026-12-07,next-french-presidential-election,Sébastien Lecornu,0.001
+2026-12-07,next-french-presidential-election,Ségolène Royal,0.0005
+2026-12-07,next-french-presidential-election,Teddy Riner,0.0015
+2026-12-07,next-french-presidential-election,Valérie Pécresse,0.0005
+2026-12-07,next-french-presidential-election,Xavier Bertrand,0.0005
+2026-12-07,next-french-presidential-election,Yannick Jadot,0.0005
+2026-12-07,next-french-presidential-election,Yaël Braun-Pivet,0.0005
+2026-12-07,next-french-presidential-election,Édouard Philippe,0.0175
+2026-12-07,next-french-presidential-election,Élisabeth Borne,0.0005
+2026-12-07,next-french-presidential-election,Éric Zemmour,0.0015
+2026-12-07,next-french-presidential-election-who-will-advance-to-the-2nd-round,David Lisnard,0.4695
+2026-12-07,next-french-presidential-election-who-will-advance-to-the-2nd-round,Jean-Luc Mélenchon,0.485
+2026-12-07,next-french-presidential-election-who-will-advance-to-the-2nd-round,Marine Le Pen,0.875
