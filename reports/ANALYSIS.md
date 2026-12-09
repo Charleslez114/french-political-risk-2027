@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-08T08:04+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-09T06:20+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.4%** (2026-12-02).
 
@@ -246,13 +246,13 @@ VaR (95%, widening side) backtest:
 
 ### Election-scenario engine
 
-Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-08.
+Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-09.
 
 | scenario | weight | mean_shift_bp | median_spread | q05 | q95 |
 |---|---|---|---|---|---|
-| mainstream | 0.488 | -21.100 | 51.900 | 40.900 | 74.900 |
-| far_right | 0.390 | 104.850 | 227.298 | 90.439 | 284.919 |
-| radical_left | 0.122 | 104.850 | 220.712 | 90.439 | 284.919 |
+| mainstream | 0.495 | -21.100 | 51.900 | 40.900 | 74.900 |
+| far_right | 0.399 | 104.850 | 227.298 | 90.439 | 284.919 |
+| radical_left | 0.106 | 104.850 | 162.609 | 90.439 | 284.919 |
 
 Analogues measured from the data:
 
@@ -262,12 +262,12 @@ Analogues measured from the data:
 | dissolution_2024 | Dissolution (France, June 2024) | 31.000 | 3.098 | spread 49 -> peak 80 bp within 20 trading days |
 | italy_2018 | M5S-Lega government (Italy, 2018) | 178.700 | 2.710 | IT-DE spread 129 -> peak 308 bp, Apr -> Dec 2018 (monthly) |
 
-Expected spread: **122 bp**. P(> 80 bp) = 51%, P(> 100 bp) = 44%, P(> 120 bp) = 33%, P(> 150 bp) = 27%.
+Expected spread: **121 bp**. P(> 80 bp) = 50%, P(> 100 bp) = 43%, P(> 120 bp) = 33%, P(> 150 bp) = 26%.
 
 Sensitivity to the anti-system analogue:
 
 | anti_system_analogues | expected_spread | median | q95 | p_above_80 | p_above_100 | p_above_120 | p_above_150 |
 |---|---|---|---|---|---|---|---|
-| both | 121.686 | 86.918 | 275.041 | 0.511 | 0.435 | 0.330 | 0.271 |
-| france_2024_only | 83.468 | 83.900 | 139.725 | 0.505 | 0.354 | 0.141 | 0.024 |
-| italy_2018_only | 159.030 | 230.590 | 284.919 | 0.517 | 0.512 | 0.512 | 0.512 |
+| both | 120.761 | 83.900 | 275.041 | 0.504 | 0.428 | 0.327 | 0.267 |
+| france_2024_only | 83.013 | 79.877 | 139.725 | 0.497 | 0.348 | 0.140 | 0.024 |
+| italy_2018_only | 157.384 | 227.298 | 284.919 | 0.509 | 0.505 | 0.505 | 0.505 |

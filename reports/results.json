@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-08T08:04+00:00",
+  "generated_at": "2026-12-09T06:20+00:00",
   "spread_bp": 69.99999999999997,
   "spread_date": "2026-06-19",
   "anti_system_share": 57.416211933649656,
   "anti_system_date": "2026-12-02",
-  "surprise_coef": 0.014549554391727877,
-  "surprise_p": 0.8584346805486353,
+  "surprise_coef": 0.014549554391728113,
+  "surprise_p": 0.8584346805486334,
   "surprise_n": 298,
-  "scenario_expected_spread": 121.72066358300434,
-  "scenario_p_above_150": 0.26975,
+  "scenario_expected_spread": 120.54794167742371,
+  "scenario_p_above_150": 0.265,
   "scenario_weights": {
-    "mainstream": 0.4875061244487996,
-    "far_right": 0.3900048995590396,
-    "radical_left": 0.12248897599216069
+    "mainstream": 0.4954728370221328,
+    "far_right": 0.3988933601609658,
+    "radical_left": 0.1056338028169014
   },
   "errors": {}
 }
