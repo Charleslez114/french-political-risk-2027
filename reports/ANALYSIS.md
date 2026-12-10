@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-09T06:20+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-10T09:59+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.4%** (2026-12-02).
 
@@ -49,7 +49,7 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 571 | 0.966 | 0.010 | unit root |
+| bund_10y | level | 571 | 0.963 | 0.010 | unit root |
 | bund_10y | diff | 570 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
@@ -138,6 +138,7 @@ VAR lag order (AIC): 2.
 | 2026-11-18 | Marine Tondelier announces openness to uniting around Mélenchon. | bank_excess_pct | 1.73 | 1.09 | 0.28 |
 | 2026-11-20 | Dominique de Villepin makes his candidacy official. | bank_excess_pct | 2.30 | 1.72 | 0.09 |
 | 2026-11-21 | François Ruffin withdraws from the race. | bank_excess_pct | 2.00 | 1.43 | 0.15 |
+| 2026-12-03 | Karim Bouamrane withdraws from the race and endorses Glucksmann. | bank_excess_pct | 3.54 | 2.43 | 0.02 |
 
 ### e. Quantile regression of weekly spread changes
 
@@ -168,7 +169,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.083 | 0.561 | 2.001 | 0.747 | calm |
-| 1 | 0.278 | 0.640 | 6.299 | 0.253 | stress |
+| 1 | 0.279 | 0.640 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
@@ -246,13 +247,13 @@ VaR (95%, widening side) backtest:
 
 ### Election-scenario engine
 
-Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-09.
+Spread one week after the second round, from 70 bp on 2026-06-19 (46 weeks), weights from Polymarket on 2026-12-10.
 
 | scenario | weight | mean_shift_bp | median_spread | q05 | q95 |
 |---|---|---|---|---|---|
-| mainstream | 0.495 | -21.100 | 51.900 | 40.900 | 74.900 |
-| far_right | 0.399 | 104.850 | 227.298 | 90.439 | 284.919 |
-| radical_left | 0.106 | 104.850 | 162.609 | 90.439 | 284.919 |
+| mainstream | 0.497 | -21.100 | 51.900 | 40.900 | 74.900 |
+| far_right | 0.394 | 104.850 | 227.298 | 90.439 | 283.273 |
+| radical_left | 0.109 | 104.850 | 153.807 | 90.439 | 284.919 |
 
 Analogues measured from the data:
 
@@ -262,12 +263,12 @@ Analogues measured from the data:
 | dissolution_2024 | Dissolution (France, June 2024) | 31.000 | 3.098 | spread 49 -> peak 80 bp within 20 trading days |
 | italy_2018 | M5S-Lega government (Italy, 2018) | 178.700 | 2.710 | IT-DE spread 129 -> peak 308 bp, Apr -> Dec 2018 (monthly) |
 
-Expected spread: **121 bp**. P(> 80 bp) = 50%, P(> 100 bp) = 43%, P(> 120 bp) = 33%, P(> 150 bp) = 26%.
+Expected spread: **120 bp**. P(> 80 bp) = 50%, P(> 100 bp) = 43%, P(> 120 bp) = 33%, P(> 150 bp) = 26%.
 
 Sensitivity to the anti-system analogue:
 
 | anti_system_analogues | expected_spread | median | q95 | p_above_80 | p_above_100 | p_above_120 | p_above_150 |
 |---|---|---|---|---|---|---|---|
-| both | 120.761 | 83.900 | 275.041 | 0.504 | 0.428 | 0.327 | 0.267 |
-| france_2024_only | 83.013 | 79.877 | 139.725 | 0.497 | 0.348 | 0.140 | 0.024 |
-| italy_2018_only | 157.384 | 227.298 | 284.919 | 0.509 | 0.505 | 0.505 | 0.505 |
+| both | 120.527 | 83.900 | 275.041 | 0.502 | 0.427 | 0.324 | 0.266 |
+| france_2024_only | 82.950 | 78.900 | 139.725 | 0.496 | 0.348 | 0.139 | 0.024 |
+| italy_2018_only | 157.123 | 227.298 | 284.919 | 0.508 | 0.503 | 0.503 | 0.503 |
