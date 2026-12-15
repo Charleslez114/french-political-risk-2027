@@ -1,8 +1,8 @@
 series,form,n,adf_p,kpss_p,verdict
 spread_bp,level,546,0.3579953647801727,0.01,unit root
 spread_bp,diff,545,9.300914116584674e-29,0.1,stationary
-bund_10y,level,571,0.9608091230362168,0.01,unit root
-bund_10y,diff,570,5.18976474380024e-18,0.1,stationary
+bund_10y,level,572,0.9591150037140769,0.01,unit root
+bund_10y,diff,571,5.014799958037401e-18,0.1,stationary
 poll_2017,level,68,0.27939633298569216,0.1,ambiguous
 poll_2017,diff,67,2.5879122142870655e-09,0.1,stationary
 poll_2022,level,234,0.1641429364666338,0.01,unit root

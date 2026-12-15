@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-14T10:27+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-15T16:32+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.6%** (2026-12-10).
 
@@ -49,8 +49,8 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 571 | 0.961 | 0.010 | unit root |
-| bund_10y | diff | 570 | 0.000 | 0.100 | stationary |
+| bund_10y | level | 572 | 0.959 | 0.010 | unit root |
+| bund_10y | diff | 571 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
 | poll_2022 | level | 234 | 0.164 | 0.010 | unit root |
