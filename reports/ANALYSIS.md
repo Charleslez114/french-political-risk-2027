@@ -1,8 +1,8 @@
 # Analysis report
 
-_Generated automatically on 2026-12-15T16:32+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-16T10:59+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
-Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.6%** (2026-12-10).
+Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.3%** (2026-12-14).
 
 ## Stage 1: explaining the spread
 
@@ -12,7 +12,7 @@ Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, re
 |---|---|---|---|
 | 2017 | 0.200 | 0.000 | 251.000 |
 | 2022 | 0.200 | 0.000 | 333.000 |
-| 2027 | 0.050 | 2.000 | 80.000 |
+| 2027 | 0.050 | 2.000 | 81.000 |
 
 ### a. Poll surprises (high-frequency identification)
 
@@ -20,9 +20,9 @@ Spread change over [publication − 1, publication + 1] days on the poll surpris
 
 | variable | coef | se | t | p | ci_low | ci_high |
 |---|---|---|---|---|---|---|
-| surprise | 0.014 | 0.081 | 0.168 | 0.867 | -0.146 | 0.173 |
+| surprise | 0.014 | 0.081 | 0.167 | 0.867 | -0.146 | 0.173 |
 | d_bund | -0.018 | 0.048 | -0.381 | 0.703 | -0.113 | 0.076 |
-| d_eurchf_pct | -1.019 | 0.601 | -1.695 | 0.090 | -2.196 | 0.159 |
+| d_eurchf_pct | -1.019 | 0.601 | -1.696 | 0.090 | -2.196 | 0.159 |
 
 Placebo (surprises moved to other dates):
 
@@ -31,7 +31,7 @@ Placebo (surprises moved to other dates):
 | -20 | -0.082 | 0.342 | 297 |
 | -10 | -0.019 | 0.728 | 295 |
 | 10 | -0.005 | 0.946 | 293 |
-| 20 | 0.025 | 0.702 | 293 |
+| 20 | 0.025 | 0.701 | 293 |
 
 ### b. Cointegration and error-correction model (weekly, by campaign)
 
@@ -41,7 +41,7 @@ Long-run relation: spread = α + β·poll + δ·(Italy–Germany spread).
 |---|---|---|---|---|---|---|---|---|---|
 | 2017 | 67 | 0.003 | True | -1.456 | -0.425 | 0.000 | -0.399 | 0.363 | 1.254 |
 | 2022 | 233 | 0.571 | False | -0.160 | -0.097 | 0.012 | 0.202 | 0.375 | 6.795 |
-| 2027 | 168 | 0.007 | True | -2.021 | -0.182 | 0.000 | -0.070 | 0.819 | 3.450 |
+| 2027 | 168 | 0.007 | True | -2.021 | -0.182 | 0.000 | -0.070 | 0.818 | 3.451 |
 
 Unit-root tests:
 
@@ -64,7 +64,7 @@ n = 468 weeks, R² = 0.104, Newey–West standard errors.
 
 | variable | coef | se | t | p | ci_low | ci_high |
 |---|---|---|---|---|---|---|
-| d_poll | -0.001 | 0.164 | -0.004 | 0.996 | -0.323 | 0.321 |
+| d_poll | -0.001 | 0.164 | -0.005 | 0.996 | -0.323 | 0.321 |
 | d_bund_bp | -0.055 | 0.028 | -1.953 | 0.051 | -0.109 | 0.000 |
 | d_it_de | 0.085 | 0.022 | 3.898 | 0.000 | 0.042 | 0.127 |
 | d_eurchf_pct | -0.950 | 0.362 | -2.625 | 0.009 | -1.659 | -0.240 |
@@ -87,13 +87,13 @@ VAR lag order (AIC): 2.
 | h | coef | se | low | high | p | n |
 |---|---|---|---|---|---|---|
 | 0 | 0.039 | 0.175 | -0.303 | 0.381 | 0.822 | 462 |
-| 1 | 0.343 | 0.258 | -0.162 | 0.848 | 0.184 | 461 |
+| 1 | 0.343 | 0.258 | -0.162 | 0.847 | 0.184 | 461 |
 | 2 | 0.039 | 0.256 | -0.463 | 0.542 | 0.878 | 460 |
 | 3 | 0.059 | 0.326 | -0.580 | 0.698 | 0.857 | 459 |
 | 4 | -0.040 | 0.342 | -0.710 | 0.630 | 0.907 | 458 |
 | 5 | -0.056 | 0.450 | -0.937 | 0.826 | 0.901 | 457 |
 | 6 | -0.040 | 0.508 | -1.035 | 0.956 | 0.938 | 456 |
-| 7 | 0.029 | 0.512 | -0.974 | 1.031 | 0.956 | 455 |
+| 7 | 0.029 | 0.512 | -0.974 | 1.031 | 0.955 | 455 |
 | 8 | -0.068 | 0.519 | -1.084 | 0.949 | 0.896 | 454 |
 
 ### d. Event study (CAR over [−1, +3] trading days)
@@ -146,13 +146,13 @@ VAR lag order (AIC): 2.
 | q | var | coef | low | high | p |
 |---|---|---|---|---|---|
 | 0.05 | d_poll | 0.005 | -1.291 | 1.301 | 0.994 |
-| 0.1 | d_poll | 0.111 | -0.744 | 0.966 | 0.798 |
+| 0.1 | d_poll | 0.111 | -0.743 | 0.966 | 0.798 |
 | 0.25 | d_poll | -0.029 | -0.431 | 0.374 | 0.889 |
 | 0.5 | d_poll | -0.085 | -0.432 | 0.262 | 0.630 |
 | 0.75 | d_poll | -0.144 | -0.483 | 0.194 | 0.402 |
 | 0.9 | d_poll | -0.333 | -1.088 | 0.421 | 0.386 |
 | 0.95 | d_poll | 0.144 | -1.024 | 1.312 | 0.809 |
-| ols | d_poll | 0.055 | -0.269 | 0.379 | 0.740 |
+| ols | d_poll | 0.055 | -0.269 | 0.379 | 0.741 |
 
 ### e. Copulas: weekly poll changes vs spread changes net of rates
 
@@ -170,7 +170,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.082 | 0.564 | 2.001 | 0.747 | calm |
-| 1 | 0.268 | 0.653 | 6.299 | 0.253 | stress |
+| 1 | 0.267 | 0.654 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
