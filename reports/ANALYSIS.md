@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-16T10:59+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-17T02:20+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.3%** (2026-12-14).
 
@@ -49,7 +49,7 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 572 | 0.959 | 0.010 | unit root |
+| bund_10y | level | 572 | 0.958 | 0.010 | unit root |
 | bund_10y | diff | 571 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
@@ -170,7 +170,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.082 | 0.564 | 2.001 | 0.747 | calm |
-| 1 | 0.267 | 0.654 | 6.299 | 0.253 | stress |
+| 1 | 0.268 | 0.653 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
