@@ -1,8 +1,8 @@
 # Analysis report
 
-_Generated automatically on 2026-12-18T00:21+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-19T00:44+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
-Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.5%** (2026-12-15).
+Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.4%** (2026-12-15).
 
 ## Stage 1: explaining the spread
 
@@ -41,7 +41,7 @@ Long-run relation: spread = α + β·poll + δ·(Italy–Germany spread).
 |---|---|---|---|---|---|---|---|---|---|
 | 2017 | 67 | 0.003 | True | -1.456 | -0.425 | 0.000 | -0.399 | 0.363 | 1.254 |
 | 2022 | 233 | 0.571 | False | -0.160 | -0.097 | 0.012 | 0.202 | 0.375 | 6.795 |
-| 2027 | 168 | 0.008 | True | -2.015 | -0.182 | 0.000 | -0.066 | 0.827 | 3.455 |
+| 2027 | 168 | 0.008 | True | -2.015 | -0.182 | 0.000 | -0.066 | 0.828 | 3.455 |
 
 Unit-root tests:
 
@@ -49,7 +49,7 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 572 | 0.962 | 0.010 | unit root |
+| bund_10y | level | 572 | 0.964 | 0.010 | unit root |
 | bund_10y | diff | 571 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
@@ -87,13 +87,13 @@ VAR lag order (AIC): 2.
 | h | coef | se | low | high | p | n |
 |---|---|---|---|---|---|---|
 | 0 | 0.040 | 0.174 | -0.302 | 0.382 | 0.821 | 462 |
-| 1 | 0.343 | 0.258 | -0.163 | 0.848 | 0.184 | 461 |
+| 1 | 0.342 | 0.258 | -0.163 | 0.848 | 0.184 | 461 |
 | 2 | 0.039 | 0.256 | -0.464 | 0.541 | 0.879 | 460 |
 | 3 | 0.058 | 0.326 | -0.581 | 0.698 | 0.858 | 459 |
 | 4 | -0.041 | 0.342 | -0.711 | 0.630 | 0.906 | 458 |
 | 5 | -0.056 | 0.450 | -0.938 | 0.825 | 0.901 | 457 |
 | 6 | -0.040 | 0.508 | -1.035 | 0.956 | 0.938 | 456 |
-| 7 | 0.029 | 0.512 | -0.974 | 1.031 | 0.955 | 455 |
+| 7 | 0.029 | 0.512 | -0.974 | 1.032 | 0.955 | 455 |
 | 8 | -0.069 | 0.519 | -1.085 | 0.948 | 0.895 | 454 |
 
 ### d. Event study (CAR over [−1, +3] trading days)
@@ -140,6 +140,8 @@ VAR lag order (AIC): 2.
 | 2026-11-21 | François Ruffin withdraws from the race. | bank_excess_pct | 2.00 | 1.43 | 0.15 |
 | 2026-12-03 | Karim Bouamrane withdraws from the race and endorses Glucksmann. | bank_excess_pct | 3.54 | 2.43 | 0.02 |
 | 2026-12-04 | Third debate of 5 candidates: Le Pen, Retailleau, Attal, Philippe and Glucksmann on BFM. | bank_excess_pct | 1.57 | 1.09 | 0.28 |
+| 2026-12-13 | Marine Tondelier withdraws from the race and endorses Mélenchon. | bank_excess_pct | 1.12 | 0.74 | 0.46 |
+| 2026-12-14 | Gabriel Attal confirm that the primary of the 4 candidates of the centre and centre-right won't happen and maintain their candidacy. | bank_excess_pct | 1.12 | 0.74 | 0.46 |
 
 ### e. Quantile regression of weekly spread changes
 
@@ -170,7 +172,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.082 | 0.565 | 2.001 | 0.747 | calm |
-| 1 | 0.269 | 0.651 | 6.299 | 0.253 | stress |
+| 1 | 0.269 | 0.652 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
