@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-19T00:44+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-19T23:52+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.4%** (2026-12-15).
 
@@ -141,7 +141,7 @@ VAR lag order (AIC): 2.
 | 2026-12-03 | Karim Bouamrane withdraws from the race and endorses Glucksmann. | bank_excess_pct | 3.54 | 2.43 | 0.02 |
 | 2026-12-04 | Third debate of 5 candidates: Le Pen, Retailleau, Attal, Philippe and Glucksmann on BFM. | bank_excess_pct | 1.57 | 1.09 | 0.28 |
 | 2026-12-13 | Marine Tondelier withdraws from the race and endorses Mélenchon. | bank_excess_pct | 1.12 | 0.74 | 0.46 |
-| 2026-12-14 | Gabriel Attal confirm that the primary of the 4 candidates of the centre and centre-right won't happen and maintain their candidacy. | bank_excess_pct | 1.12 | 0.74 | 0.46 |
+| 2026-12-14 | Gabriel Attal confirms that the primary of the 4 candidates of the centre and centre-right won't happen, and they will maintain their candidacies. | bank_excess_pct | 1.12 | 0.74 | 0.46 |
 
 ### e. Quantile regression of weekly spread changes
 
@@ -172,7 +172,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.082 | 0.565 | 2.001 | 0.747 | calm |
-| 1 | 0.269 | 0.652 | 6.299 | 0.253 | stress |
+| 1 | 0.268 | 0.652 | 6.299 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
