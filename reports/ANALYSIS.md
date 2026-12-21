@@ -1,8 +1,8 @@
 # Analysis report
 
-_Generated automatically on 2026-12-19T23:52+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-21T00:08+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
-Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.4%** (2026-12-15).
+Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.1%** (2026-12-16).
 
 ## Stage 1: explaining the spread
 
@@ -12,7 +12,7 @@ Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, re
 |---|---|---|---|
 | 2017 | 0.200 | 0.000 | 251.000 |
 | 2022 | 0.200 | 0.000 | 333.000 |
-| 2027 | 0.050 | 2.000 | 83.000 |
+| 2027 | 0.050 | 2.000 | 84.000 |
 
 ### a. Poll surprises (high-frequency identification)
 
@@ -20,7 +20,7 @@ Spread change over [publication − 1, publication + 1] days on the poll surpris
 
 | variable | coef | se | t | p | ci_low | ci_high |
 |---|---|---|---|---|---|---|
-| surprise | 0.014 | 0.081 | 0.167 | 0.868 | -0.146 | 0.173 |
+| surprise | 0.013 | 0.081 | 0.162 | 0.872 | -0.146 | 0.172 |
 | d_bund | -0.018 | 0.048 | -0.381 | 0.703 | -0.113 | 0.076 |
 | d_eurchf_pct | -1.019 | 0.601 | -1.696 | 0.090 | -2.196 | 0.159 |
 
@@ -28,10 +28,10 @@ Placebo (surprises moved to other dates):
 
 | shift_days | coef | p | n |
 |---|---|---|---|
-| -20 | -0.082 | 0.341 | 297 |
-| -10 | -0.019 | 0.726 | 295 |
-| 10 | -0.005 | 0.944 | 293 |
-| 20 | 0.025 | 0.701 | 293 |
+| -20 | -0.082 | 0.338 | 297 |
+| -10 | -0.018 | 0.731 | 295 |
+| 10 | -0.006 | 0.933 | 293 |
+| 20 | 0.026 | 0.695 | 293 |
 
 ### b. Cointegration and error-correction model (weekly, by campaign)
 
@@ -41,7 +41,7 @@ Long-run relation: spread = α + β·poll + δ·(Italy–Germany spread).
 |---|---|---|---|---|---|---|---|---|---|
 | 2017 | 67 | 0.003 | True | -1.456 | -0.425 | 0.000 | -0.399 | 0.363 | 1.254 |
 | 2022 | 233 | 0.571 | False | -0.160 | -0.097 | 0.012 | 0.202 | 0.375 | 6.795 |
-| 2027 | 168 | 0.008 | True | -2.015 | -0.182 | 0.000 | -0.066 | 0.828 | 3.455 |
+| 2027 | 168 | 0.008 | True | -2.005 | -0.181 | 0.000 | -0.059 | 0.844 | 3.465 |
 
 Unit-root tests:
 
@@ -55,7 +55,7 @@ Unit-root tests:
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
 | poll_2022 | level | 234 | 0.164 | 0.010 | unit root |
 | poll_2022 | diff | 233 | 0.000 | 0.100 | stationary |
-| poll_2027 | level | 169 | 0.057 | 0.010 | unit root |
+| poll_2027 | level | 169 | 0.060 | 0.010 | unit root |
 | poll_2027 | diff | 168 | 0.000 | 0.100 | stationary |
 
 ### First differences with attention terms (H1, H4)
@@ -64,7 +64,7 @@ n = 468 weeks, R² = 0.104, Newey–West standard errors.
 
 | variable | coef | se | t | p | ci_low | ci_high |
 |---|---|---|---|---|---|---|
-| d_poll | -0.001 | 0.164 | -0.004 | 0.997 | -0.323 | 0.322 |
+| d_poll | -0.000 | 0.164 | -0.003 | 0.998 | -0.323 | 0.322 |
 | d_bund_bp | -0.055 | 0.028 | -1.953 | 0.051 | -0.109 | 0.000 |
 | d_it_de | 0.085 | 0.022 | 3.898 | 0.000 | 0.042 | 0.127 |
 | d_eurchf_pct | -0.950 | 0.362 | -2.624 | 0.009 | -1.659 | -0.240 |
@@ -77,24 +77,24 @@ VAR lag order (AIC): 2.
 
 | cause | d_spread | d_poll | d_log_views_fr_anti_system | d_log_views_en_anti_system |
 |---|---|---|---|---|
-| d_spread |  | 0.446 | 0.203 | 0.014 |
-| d_poll | 0.185 |  | 0.204 | 0.001 |
-| d_log_views_fr_anti_system | 0.446 | 0.456 |  | 0.119 |
-| d_log_views_en_anti_system | 0.313 | 0.050 | 0.684 |  |
+| d_spread |  | 0.441 | 0.203 | 0.014 |
+| d_poll | 0.188 |  | 0.211 | 0.001 |
+| d_log_views_fr_anti_system | 0.445 | 0.464 |  | 0.118 |
+| d_log_views_en_anti_system | 0.314 | 0.050 | 0.685 |  |
 
 ### c. Local projections: response of the spread (bp) to +1 pt of anti-system share
 
 | h | coef | se | low | high | p | n |
 |---|---|---|---|---|---|---|
-| 0 | 0.040 | 0.174 | -0.302 | 0.382 | 0.821 | 462 |
-| 1 | 0.342 | 0.258 | -0.163 | 0.848 | 0.184 | 461 |
-| 2 | 0.039 | 0.256 | -0.464 | 0.541 | 0.879 | 460 |
-| 3 | 0.058 | 0.326 | -0.581 | 0.698 | 0.858 | 459 |
-| 4 | -0.041 | 0.342 | -0.711 | 0.630 | 0.906 | 458 |
-| 5 | -0.056 | 0.450 | -0.938 | 0.825 | 0.901 | 457 |
-| 6 | -0.040 | 0.508 | -1.035 | 0.956 | 0.938 | 456 |
-| 7 | 0.029 | 0.512 | -0.974 | 1.032 | 0.955 | 455 |
-| 8 | -0.069 | 0.519 | -1.085 | 0.948 | 0.895 | 454 |
+| 0 | 0.040 | 0.174 | -0.302 | 0.381 | 0.821 | 462 |
+| 1 | 0.341 | 0.258 | -0.164 | 0.846 | 0.186 | 461 |
+| 2 | 0.038 | 0.256 | -0.465 | 0.541 | 0.882 | 460 |
+| 3 | 0.059 | 0.326 | -0.581 | 0.698 | 0.857 | 459 |
+| 4 | -0.040 | 0.342 | -0.711 | 0.631 | 0.907 | 458 |
+| 5 | -0.056 | 0.450 | -0.938 | 0.826 | 0.901 | 457 |
+| 6 | -0.037 | 0.508 | -1.033 | 0.958 | 0.941 | 456 |
+| 7 | 0.030 | 0.512 | -0.973 | 1.033 | 0.953 | 455 |
+| 8 | -0.068 | 0.519 | -1.085 | 0.948 | 0.895 | 454 |
 
 ### d. Event study (CAR over [−1, +3] trading days)
 
@@ -150,20 +150,20 @@ VAR lag order (AIC): 2.
 | 0.05 | d_poll | 0.005 | -1.291 | 1.301 | 0.994 |
 | 0.1 | d_poll | 0.111 | -0.745 | 0.967 | 0.799 |
 | 0.25 | d_poll | -0.029 | -0.431 | 0.374 | 0.889 |
-| 0.5 | d_poll | -0.085 | -0.432 | 0.263 | 0.632 |
-| 0.75 | d_poll | -0.144 | -0.483 | 0.194 | 0.402 |
-| 0.9 | d_poll | -0.333 | -1.087 | 0.421 | 0.385 |
+| 0.5 | d_poll | -0.085 | -0.432 | 0.263 | 0.633 |
+| 0.75 | d_poll | -0.144 | -0.483 | 0.194 | 0.401 |
+| 0.9 | d_poll | -0.333 | -1.087 | 0.420 | 0.385 |
 | 0.95 | d_poll | 0.144 | -1.024 | 1.312 | 0.809 |
-| ols | d_poll | 0.055 | -0.269 | 0.379 | 0.739 |
+| ols | d_poll | 0.056 | -0.268 | 0.380 | 0.737 |
 
 ### e. Copulas: weekly poll changes vs spread changes net of rates
 
 | family | param | loglik | k | lambda_lower | lambda_upper | aic | kendall_tau | n |
 |---|---|---|---|---|---|---|---|---|
-| gumbel | theta=1.024 | 0.418 | 1 | 0.000 | 0.032 | 1.165 | 0.009 | 468 |
-| gaussian | rho=0.013 | 0.027 | 1 | 0.000 | 0.000 | 1.946 | 0.009 | 468 |
-| clayton | theta=0.000 | -0.000 | 1 | 0.000 | 0.000 | 2.000 | 0.009 | 468 |
-| student_t | rho=0.012, nu=28.0 | 0.265 | 2 | 0.000 | 0.000 | 3.470 | 0.009 | 468 |
+| gumbel | theta=1.024 | 0.423 | 1 | 0.000 | 0.032 | 1.154 | 0.010 | 468 |
+| gaussian | rho=0.013 | 0.029 | 1 | 0.000 | 0.000 | 1.942 | 0.010 | 468 |
+| clayton | theta=0.000 | -0.000 | 1 | 0.000 | 0.000 | 2.000 | 0.010 | 468 |
+| student_t | rho=0.013, nu=28.0 | 0.267 | 2 | 0.000 | 0.000 | 3.466 | 0.010 | 468 |
 
 Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under independence).
 
@@ -171,8 +171,8 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
-| 0 | -0.082 | 0.565 | 2.001 | 0.747 | calm |
-| 1 | 0.268 | 0.652 | 6.299 | 0.253 | stress |
+| 0 | -0.080 | 0.572 | 2.001 | 0.747 | calm |
+| 1 | 0.269 | 0.651 | 6.298 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
@@ -181,15 +181,15 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | ECM gamma 2017 | 0.000 | 0.000 | True |
 | ECM gamma 2027 | 0.000 | 0.001 | True |
 | ECM gamma 2022 | 0.012 | 0.048 | True |
-| Granger d_poll -> d_spread | 0.185 | 0.537 | False |
-| FD d_log_views_en_anti_system | 0.232 | 0.537 | False |
-| surprise -> banks | 0.301 | 0.537 | False |
-| Granger d_log_views_en_anti_system -> d_spread | 0.313 | 0.537 | False |
-| Granger d_log_views_fr_anti_system -> d_spread | 0.446 | 0.669 | False |
-| FD d_log_views_fr_anti_system | 0.864 | 0.988 | False |
-| surprise -> spread | 0.868 | 0.988 | False |
-| LP h=4 | 0.906 | 0.988 | False |
-| FD d_poll | 0.997 | 0.997 | False |
+| Granger d_poll -> d_spread | 0.188 | 0.538 | False |
+| FD d_log_views_en_anti_system | 0.232 | 0.538 | False |
+| surprise -> banks | 0.304 | 0.538 | False |
+| Granger d_log_views_en_anti_system -> d_spread | 0.314 | 0.538 | False |
+| Granger d_log_views_fr_anti_system -> d_spread | 0.445 | 0.668 | False |
+| FD d_log_views_fr_anti_system | 0.864 | 0.989 | False |
+| surprise -> spread | 0.872 | 0.989 | False |
+| LP h=4 | 0.907 | 0.989 | False |
+| FD d_poll | 0.998 | 0.998 | False |
 
 ## Stage 2: forecasting the spread
 
