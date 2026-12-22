@@ -10,19 +10,19 @@ date,event,series,car,t,p
 2025-03-31,Marine Le Pen is barred from running for public office for five years.,spread_bp,5.099999999999985,1.1228302847945728,0.26150958054908413
 2025-09-08,Bayrou government loses a confidence vote,spread_bp,-6.2,-2.144419538301677,0.03199928612405967
 2026-05-22,Gabriel Attal announces his candidacy.,spread_bp,-2.8999999999999986,-0.4254260303552077,0.6705261336629014
-2017-04-23,"2017 presidential, first round (Macron and Le Pen qualify)",bank_excess_pct,3.4231661157227387,1.871428738122007,0.061285678694165124
-2017-05-07,"2017 presidential, second round (Macron elected)",bank_excess_pct,-2.0800667960060593,-1.1523695028283638,0.2491692675102457
-2022-04-10,"2022 presidential, first round",bank_excess_pct,3.8363354690218383,1.520584217245943,0.12836420992455833
-2022-04-24,"2022 presidential, second round (Macron re-elected)",bank_excess_pct,3.3881312544288047,1.1180831189010725,0.2635314955100294
-2024-06-09,Dissolution of the National Assembly announced,bank_excess_pct,-6.374571879818377,-4.7593386924083525,1.9422827832737966e-06
-2024-06-30,"2024 legislative election, first round",bank_excess_pct,2.840260990627111,1.299371852549854,0.19381634657104851
-2024-07-07,"2024 legislative election, second round",bank_excess_pct,-0.07169434784579104,-0.03261504743612075,0.9739815700957826
-2024-12-04,Barnier government brought down by a censure motion,bank_excess_pct,3.6054491458664906,1.8440427728709332,0.06517690688341626
-2025-03-31,Marine Le Pen is barred from running for public office for five years.,bank_excess_pct,0.2608412534316298,0.16390967294436473,0.8698022521835831
-2025-09-08,Bayrou government loses a confidence vote,bank_excess_pct,1.6668575602251305,1.1840087916485418,0.23640958266027567
-2026-05-22,Gabriel Attal announces his candidacy.,bank_excess_pct,1.0403804978131515,0.609948078249879,0.5418962026024001
-2026-07-07,An appeals court rules that Le Pen can run for public office again. Le Pen announces her candidacy.,bank_excess_pct,-2.1870140275026295,-1.3870107425636296,0.1654384871371133
-2026-08-23,Glucksmann announces his candidacy.,bank_excess_pct,-6.224609117734152,-4.778005960600824,1.7704213410851821e-06
+2017-04-23,"2017 presidential, first round (Macron and Le Pen qualify)",bank_excess_pct,3.423135912022265,1.8714209716999348,0.061286754320073245
+2017-05-07,"2017 presidential, second round (Macron elected)",bank_excess_pct,-2.080038856211691,-1.152360885066918,0.24917280727841185
+2022-04-10,"2022 presidential, first round",bank_excess_pct,3.8363597541167067,1.5205941572534798,0.12836171394642926
+2022-04-24,"2022 presidential, second round (Macron re-elected)",bank_excess_pct,3.388146668366098,1.1180889504389266,0.2635290051402497
+2024-06-09,Dissolution of the National Assembly announced,bank_excess_pct,-6.374546129864742,-4.759274960060577,1.942896117990145e-06
+2024-06-30,"2024 legislative election, first round",bank_excess_pct,2.840292808753844,1.2993827831044389,0.1938125972304623
+2024-07-07,"2024 legislative election, second round",bank_excess_pct,-0.07168418826335765,-0.032610361124530286,0.9739853072435256
+2024-12-04,Barnier government brought down by a censure motion,bank_excess_pct,3.605438245191701,1.844051454449845,0.06517564177580959
+2025-03-31,Marine Le Pen is barred from running for public office for five years.,bank_excess_pct,0.26083535799215185,0.16390586574410687,0.8698052493575914
+2025-09-08,Bayrou government loses a confidence vote,bank_excess_pct,1.6668684056681025,1.184019712663469,0.23640525964698234
+2026-05-22,Gabriel Attal announces his candidacy.,bank_excess_pct,1.0403741349080862,0.6099435822767971,0.5418991809653826
+2026-07-07,An appeals court rules that Le Pen can run for public office again. Le Pen announces her candidacy.,bank_excess_pct,-2.187014327043755,-1.3870122391329442,0.16543803079679043
+2026-08-23,Glucksmann announces his candidacy.,bank_excess_pct,-6.224609481917831,-4.778005805149266,1.7704227095460823e-06
 2026-08-27,"First debate of 7 candidates: Retailleau, Glucksmann, Le Pen, Philippe, Mélenchon, Tondelier and Attal on LCI.",bank_excess_pct,-2.057809025278483,-1.615127169458408,0.1062831583284769
 2026-08-30,Faure announces his candidacy and will participate in the PS primary.,bank_excess_pct,0.9755271813630855,0.7645005367740839,0.4445690169302172
 2026-09-06,Roussel announces his candidacy.,bank_excess_pct,0.34641363371170647,0.25831891844766375,0.796160786809027
