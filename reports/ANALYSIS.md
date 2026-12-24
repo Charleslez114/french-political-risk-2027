@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-23T01:34+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-24T01:37+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.1%** (2026-12-16).
 
@@ -49,7 +49,7 @@ Unit-root tests:
 |---|---|---|---|---|---|
 | spread_bp | level | 546 | 0.358 | 0.010 | unit root |
 | spread_bp | diff | 545 | 0.000 | 0.100 | stationary |
-| bund_10y | level | 573 | 0.965 | 0.010 | unit root |
+| bund_10y | level | 573 | 0.966 | 0.010 | unit root |
 | bund_10y | diff | 572 | 0.000 | 0.100 | stationary |
 | poll_2017 | level | 68 | 0.279 | 0.100 | ambiguous |
 | poll_2017 | diff | 67 | 0.000 | 0.100 | stationary |
@@ -133,7 +133,7 @@ VAR lag order (AIC): 2.
 | 2026-10-13 | Natacha Polony announces her candidacy. | bank_excess_pct | 0.20 | 0.13 | 0.90 |
 | 2026-10-17 | 17 October riots | bank_excess_pct | -1.76 | -1.12 | 0.26 |
 | 2026-11-09 | Teddy Riner announces his candidacy. | bank_excess_pct | 1.54 | 1.00 | 0.32 |
-| 2026-11-10 | Florian Philippot and Eric Zemmour make their candidacy official. | bank_excess_pct | 0.00 | 0.00 | 1.00 |
+| 2026-11-10 | Florian Philippot and Éric Zemmour make their candidacy official. | bank_excess_pct | 0.00 | 0.00 | 1.00 |
 | 2026-11-16 | Second debate of 5 candidates: Attal, Glucksmann, Le Pen, Mélenchon and Retailleau on LCI. | bank_excess_pct | 1.66 | 1.05 | 0.29 |
 | 2026-11-18 | Marine Tondelier announces openness to uniting around Mélenchon. | bank_excess_pct | 1.73 | 1.09 | 0.28 |
 | 2026-11-20 | Dominique de Villepin makes his candidacy official. | bank_excess_pct | 2.30 | 1.72 | 0.09 |
@@ -172,7 +172,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.080 | 0.572 | 2.001 | 0.747 | calm |
-| 1 | 0.269 | 0.652 | 6.298 | 0.253 | stress |
+| 1 | 0.268 | 0.652 | 6.298 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
