@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-24T01:37+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-25T01:27+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.1%** (2026-12-16).
 
@@ -172,7 +172,7 @@ Empirical upper tail dependence at the 90th percentile: 0.130 (0.10 under indepe
 | regime | slope | slope_p | sigma | share_of_time | label |
 |---|---|---|---|---|---|
 | 0 | -0.080 | 0.572 | 2.001 | 0.747 | calm |
-| 1 | 0.268 | 0.652 | 6.298 | 0.253 | stress |
+| 1 | 0.269 | 0.652 | 6.298 | 0.253 | stress |
 
 ### g. Benjamini–Hochberg correction
 
