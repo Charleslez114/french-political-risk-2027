@@ -1,6 +1,6 @@
 # Analysis report
 
-_Generated automatically on 2026-12-25T01:27+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
+_Generated automatically on 2026-12-26T01:21+00:00 UTC by `scripts/run_analysis.py`. Do not edit by hand._
 
 Latest spread: **70 bp** (2026-06-19). Anti-system first-round share (Kalman, real time): **57.1%** (2026-12-16).
 

@@ -10,24 +10,24 @@ date,event,series,car,t,p
 2025-03-31,Marine Le Pen is barred from running for public office for five years.,spread_bp,5.099999999999985,1.1228302847945728,0.26150958054908413
 2025-09-08,Bayrou government loses a confidence vote,spread_bp,-6.2,-2.144419538301677,0.03199928612405967
 2026-05-22,Gabriel Attal announces his candidacy.,spread_bp,-2.8999999999999986,-0.4254260303552077,0.6705261336629014
-2017-04-23,"2017 presidential, first round (Macron and Le Pen qualify)",bank_excess_pct,3.4230989593935757,1.8713982265034652,0.061289904550755114
-2017-05-07,"2017 presidential, second round (Macron elected)",bank_excess_pct,-2.0800326367150714,-1.1523573663639763,0.24917425260500092
-2022-04-10,"2022 presidential, first round",bank_excess_pct,3.836360281153964,1.5205953146736768,0.12836142331575195
-2022-04-24,"2022 presidential, second round (Macron re-elected)",bank_excess_pct,3.388163726835981,1.1180932441153326,0.2635271715276235
-2024-06-09,Dissolution of the National Assembly announced,bank_excess_pct,-6.3745237684144875,-4.759292406147888,1.94272820541741e-06
-2024-06-30,"2024 legislative election, first round",bank_excess_pct,2.840294682485103,1.2993872676648601,0.19381105897584971
-2024-07-07,"2024 legislative election, second round",bank_excess_pct,-0.07169896287221539,-0.03261722074817323,0.9739798369657577
-2024-12-04,Barnier government brought down by a censure motion,bank_excess_pct,3.6054297281551406,1.844037072142038,0.06517773762298562
-2025-03-31,Marine Le Pen is barred from running for public office for five years.,bank_excess_pct,0.26084353440438424,0.16391133868822347,0.8698009408467422
-2025-09-08,Bayrou government loses a confidence vote,bank_excess_pct,1.6668603886430764,1.1840122192313276,0.23640822586772692
-2026-05-22,Gabriel Attal announces his candidacy.,bank_excess_pct,1.0403838157430363,0.6099483541426979,0.5418960198371237
-2026-07-07,An appeals court rules that Le Pen can run for public office again. Le Pen announces her candidacy.,bank_excess_pct,-2.1870234913460718,-1.3870161136605108,0.16543684936365666
-2026-08-23,Glucksmann announces his candidacy.,bank_excess_pct,-6.2246084446816194,-4.778008293698948,1.770400803957628e-06
-2026-08-27,"First debate of 7 candidates: Retailleau, Glucksmann, Le Pen, Philippe, Mélenchon, Tondelier and Attal on LCI.",bank_excess_pct,-2.057809025278483,-1.6151278924953696,0.10628300178237948
-2026-08-30,Faure announces his candidacy and will participate in the PS primary.,bank_excess_pct,0.9755271813630855,0.7645007170936867,0.44456890951424466
-2026-09-06,Roussel announces his candidacy.,bank_excess_pct,0.34641363371170647,0.25831901707784627,0.7961607106958328
-2026-09-16,"Faure, Glucksmann, Guedj, Maurel and Royal are the 5 candidates of the Socialist Primary.",bank_excess_pct,-0.5610726112759472,-0.33584431597007774,0.7369882698063246
-2026-09-19,Dupont-Aignan announces his candidacy.,bank_excess_pct,-0.7190934155736499,-0.43978078239179746,0.6600958876629694
+2017-04-23,"2017 presidential, first round (Macron and Le Pen qualify)",bank_excess_pct,3.4231399038897266,1.8714084390070218,0.06128849009300974
+2017-05-07,"2017 presidential, second round (Macron elected)",bank_excess_pct,-2.080062863611173,-1.152370967755393,0.24916866579111385
+2022-04-10,"2022 presidential, first round",bank_excess_pct,3.836348753196261,1.5205816999564508,0.12836484203263288
+2022-04-24,"2022 presidential, second round (Macron re-elected)",bank_excess_pct,3.38814728347521,1.1180840253821867,0.26353110839440985
+2024-06-09,Dissolution of the National Assembly announced,bank_excess_pct,-6.374534651552285,-4.7592554894915695,1.9430835320743967e-06
+2024-06-30,"2024 legislative election, first round",bank_excess_pct,2.840311367152883,1.2993896214272334,0.1938102516124962
+2024-07-07,"2024 legislative election, second round",bank_excess_pct,-0.07171448689316334,-0.03262415414808378,0.9739743078555867
+2024-12-04,Barnier government brought down by a censure motion,bank_excess_pct,3.605454529736457,1.8440565783142917,0.06517489511930386
+2025-03-31,Marine Le Pen is barred from running for public office for five years.,bank_excess_pct,0.26084730364817366,0.16391311304138761,0.8697995440089243
+2025-09-08,Bayrou government loses a confidence vote,bank_excess_pct,1.666874245687357,1.1840182663928847,0.23640583214065014
+2026-05-22,Gabriel Attal announces his candidacy.,bank_excess_pct,1.0403819535711976,0.609948962435783,0.5418956168733049
+2026-07-07,An appeals court rules that Le Pen can run for public office again. Le Pen announces her candidacy.,bank_excess_pct,-2.1870140275026295,-1.3870111300612902,0.16543836897957664
+2026-08-23,Glucksmann announces his candidacy.,bank_excess_pct,-6.224609117734152,-4.778005960600824,1.7704213410851821e-06
+2026-08-27,"First debate of 7 candidates: Retailleau, Glucksmann, Le Pen, Philippe, Mélenchon, Tondelier and Attal on LCI.",bank_excess_pct,-2.057809025278483,-1.615127169458408,0.1062831583284769
+2026-08-30,Faure announces his candidacy and will participate in the PS primary.,bank_excess_pct,0.9755271813630855,0.7645005367740839,0.4445690169302172
+2026-09-06,Roussel announces his candidacy.,bank_excess_pct,0.34641363371170647,0.25831891844766375,0.796160786809027
+2026-09-16,"Faure, Glucksmann, Guedj, Maurel and Royal are the 5 candidates of the Socialist Primary.",bank_excess_pct,-0.5610726112759472,-0.3358443954300647,0.7369882098829583
+2026-09-19,Dupont-Aignan announces his candidacy.,bank_excess_pct,-0.7190934155736499,-0.43978089101203444,0.6600958089850311
 2026-10-11,Glucksmann wins the Socialist Primary.,bank_excess_pct,0.5003204145644374,0.320979781463016,0.7482257129278622
 2026-10-13,Natacha Polony announces her candidacy.,bank_excess_pct,0.20025029558616264,0.12905012126842508,0.8973179893355263
 2026-10-17,17 October riots,bank_excess_pct,-1.7557546543542286,-1.1213160712018577,0.2621533470384314
